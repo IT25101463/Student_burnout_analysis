@@ -1,2 +1,0 @@
-# Student_burnout_analysis
-AI_ML_Project
