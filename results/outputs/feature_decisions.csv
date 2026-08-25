@@ -1,0 +1,24 @@
+feature,regression_decision,classification_decision,reason
+age,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+gender,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+academic_year,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+study_hours_per_day,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+exam_pressure,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+academic_performance,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+stress_level,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+anxiety_score,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+depression_score,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+sleep_hours,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+physical_activity,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+social_support,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+screen_time,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+internet_usage,remove,remove,Highly correlated with screen_time and weak target relationship
+financial_stress,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+family_expectation,retain,retain,Retained as a distinct predictor; weak correlation alone is not enough to remove it
+burnout_score,target,remove,Regression target; direct leakage for classification
+mental_health_index,remove,remove,"Exact composite of stress, anxiety and depression"
+risk_level,remove,target,Classification target; direct leakage for regression
+dropout_risk,remove,remove,Outcome-like score excluded to avoid possible proxy leakage
+stress_group,remove,remove,Derived from financial_stress and has a misleading name
+support_group,remove,remove,Derived from social_support and loses numerical detail
+age_group,remove,remove,Derived from age and loses numerical detail
