@@ -74,17 +74,6 @@ Each member is responsible for one major preprocessing technique and an associat
 | Member 5 | **IT25101414** | Feature Scaling | `IT25101414_Scaling.ipynb` |
 | Member 6 | **IT25101463** | Categorical Encoding | `IT25101463_Encoding.ipynb` |
 
-### Member names
-
-- **IT25100604:** [Add member name]
-- **IT25100689:** **Jeniviya**
-- **IT25100885:** [Add member name]
-- **IT25101235:** [Add member name]
-- **IT25101414:** [Add member name]
-- **IT25101463:** **Anfas**
-
-> The repository files identify Jeniviya as IT25100689 and Anfas as IT25101463. The names of the remaining members should be replaced above with the exact names used by the group before submission.
-
 ---
 
 # 5. Individual Contributions
