@@ -9,7 +9,7 @@
 
 ## Method Summary
 
-Four categorical variables were analyzed:
+Four categorical predictor variables were analyzed against the target:
 - gender
 - stress_group
 - support_group
@@ -57,10 +57,14 @@ No encoding of categorical variables and no SMOTE were applied at this stage, pe
 |---|---|
 | `gender` | Weak — proportions barely shift across Male/Female/Other. Not a strong predictor. |
 | `age_group` | Weak — proportions nearly identical across all three age groups. Not a strong predictor. |
-| `stress_group` | **Strong.** High-stress students: 42.1% Medium/High risk vs 10.8% for Low-stress students. |
-| `support_group` | **Strong (protective).** High-support students: 11.7% Medium/High risk vs 37.0% for Low-support students. |
+| `stress_group` | Statistically significant association with `risk_level`; effect size is modest. |
+| `support_group` | Statistically significant association with `risk_level`; effect size is modest. |
 
-**Finding:** `stress_group` and `support_group` showed clearer relationships with `risk_level` than `gender` and `age_group`. However, the subsequent feature-selection stage found that `stress_group` and `support_group` are grouped/derived versions of numerical variables and therefore removed them to avoid redundancy while retaining the more informative numerical features.
+**Finding:** `stress_group` and `support_group` showed statistically significant
+associations with `risk_level`, whereas `gender` and `age_group` did not show
+statistically significant associations in this analysis. The grouped variables
+were subsequently removed during feature selection because they duplicate
+information represented by numerical variables.
 
 ---
 
@@ -77,4 +81,8 @@ No encoding of categorical variables and no SMOTE were applied at this stage, pe
 - Four categorical variables were analyzed; `stress_group` and `support_group` showed a clear relationship with the target, while `gender` and `age_group` did not.
 - `risk_level` has a severe class imbalance (Low 76.4%, Medium 22.4%, High 1.2%), which needs to be addressed at the class-balancing stage — the High class is especially small at only 24 rows.
 - No encoding or SMOTE was applied, keeping this stage strictly to analysis and documentation, per task scope.
-- These findings are handed off to: (1) feature selection — to prioritize `stress_group`/`support_group` as likely useful predictors, and (2) class balancing — to address the severe High-risk underrepresentation.
+- These findings were handed off to feature selection, where the relationships of
+  `stress_group` and `support_group` with `risk_level` were considered alongside
+  their redundancy with existing numerical variables. They were ultimately removed
+  to avoid redundant representations. The class imbalance finding was handed off
+  to the class-balancing stage.

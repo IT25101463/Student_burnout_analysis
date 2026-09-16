@@ -1,562 +1,565 @@
-# Student Burnout Analysis – AI/ML Group Assignment
+# Student Burnout Analysis -- AI/ML Group Assignment
 
 ## 1. Project Overview
 
-This project investigates **student burnout** using a dataset containing academic, psychological, lifestyle, social, and financial factors associated with student well-being.
+This project investigates **student burnout** using a dataset containing
+academic, psychological, lifestyle, social, and financial factors
+associated with student well-being.
 
-The project is developed for the **IT2011 – Artificial Intelligence and Machine Learning** group assignment. The main purpose is to prepare the dataset carefully, perform exploratory data analysis (EDA), construct a reliable preprocessing pipeline, and prepare the data for subsequent machine-learning model development and evaluation.
+The project is developed for the **IT2011 -- Artificial Intelligence and
+Machine Learning** group assignment. Its current stage focuses on data
+cleaning, exploratory data analysis (EDA), feature preparation, scaling,
+class balancing, and integration of the six preprocessing contributions
+into a reproducible group pipeline.
 
-The project follows a modular structure in which each group member is responsible for a separate preprocessing technique. The individual work is then integrated into `group_pipeline.ipynb` so that the complete preprocessing workflow can be reproduced in one place.
+The assignment requires each group member to demonstrate a preprocessing
+technique, justify the technique for the assigned dataset, show its
+implementation/output, and present at least one EDA visualization. The
+group must also demonstrate a combined preprocessing pipeline.
+fileciteturn31file0L21-L40
 
----
+------------------------------------------------------------------------
 
-## 2. Dataset
+# 2. Dataset
 
-**Dataset:** Student Burnout Dataset  
-**Dataset file:** `data/raw/student_burnout_sample_2000.csv`
+**Dataset:** Student Burnout Dataset
+
+**Raw dataset:** `data/raw/student_burnout_sample_2000.csv`
 
 ### Dataset dimensions
 
-- **Observations:** 2,000
-- **Variables:** 23
+-   **Observations:** 2,000
+-   **Variables:** 23
 
-The dataset contains variables representing factors such as:
+The raw dataset contains variables representing areas such as:
 
-- Age
-- Gender
-- Academic year
-- Study hours per day
-- Exam pressure
-- Academic performance
-- Stress level
-- Anxiety score
-- Depression score
-- Sleep hours
-- Physical activity
-- Social support
-- Screen time
-- Financial stress
-- Family expectations
-- Burnout-related measures
-- Risk-related measures
+-   Age
+-   Gender
+-   Academic year
+-   Study hours per day
+-   Exam pressure
+-   Academic performance
+-   Stress level
+-   Anxiety score
+-   Depression score
+-   Sleep hours
+-   Physical activity
+-   Social support
+-   Screen time
+-   Financial stress
+-   Family expectations
+-   Burnout-related measures
+-   Risk-related measures
 
-The raw dataset supplied for the assignment is preserved in `data/raw/` and is not overwritten by preprocessing.
+The supplied raw dataset is preserved in `data/raw/` and is not
+overwritten.
 
----
+------------------------------------------------------------------------
 
-## 3. Project Objectives
+# 3. Project Objectives
 
 The project aims to:
 
-1. Validate and clean the raw student burnout dataset.
-2. Investigate the dataset through exploratory data analysis (EDA).
-3. Identify and handle potential numerical outliers.
-4. Investigate feature relationships and remove redundant or inappropriate features.
-5. Encode categorical variables into a machine-learning-compatible representation.
-6. Scale numerical features appropriately.
-7. Address the severe class imbalance in the `risk_level` classification target.
-8. Integrate all preprocessing stages into a single reproducible pipeline.
-9. Maintain separate preparation for classification and regression where necessary to avoid target leakage.
-10. Prepare the resulting data for later machine-learning model development and evaluation.
+1.  Validate and clean the raw dataset.
+2.  Explore numerical and categorical distributions and relationships.
+3.  Investigate potential numerical outliers.
+4.  Identify redundant, derived, or leakage-prone features.
+5.  Encode categorical variables appropriately.
+6.  Scale numerical predictors.
+7.  Address severe class imbalance in the `risk_level` classification
+    target.
+8.  Maintain separate original-precision and rounded-precision branches.
+9.  Integrate the preprocessing contributions into a reproducible group
+    pipeline.
+10. Prepare the resulting datasets for subsequent machine-learning
+    modelling and evaluation.
 
----
+------------------------------------------------------------------------
 
-## 4. Group Members and Responsibilities
+# 4. Group Members and Responsibilities
 
-Each member is responsible for one major preprocessing technique and an associated EDA/analysis component. The assignment requires each member to be able to explain their technique, justify why it was appropriate for the dataset, demonstrate its implementation, and present an EDA visualization with an interpretation.
+  ----------------------------------------------------------------------------------------------
+  Member            IT Number         Responsibility    Notebook
+  ----------------- ----------------- ----------------- ----------------------------------------
+  Member 1          **IT25100604**    Data Cleaning and `IT25100604_Data_Cleaning.ipynb`
+                                      Initial           
+                                      Validation        
 
-| Member | IT Number | Responsibility | Notebook |
-|---|---|---|---|
-| Member 1 | **IT25100604** | Data Cleaning and Initial Validation | `IT25100604_Data_Cleaning.ipynb` |
-| Member 2 | **IT25100689** | Class Balancing using SMOTE | `IT25100689_Class_Balancing.ipynb` |
-| Member 3 | **IT25100885** | Outlier Analysis and Treatment | `IT25100885_Outlier_Removal.ipynb` |
-| Member 4 | **IT25101235** | Feature Engineering / Feature Selection | `IT25101235_Feature_Engineering.ipynb` |
-| Member 5 | **IT25101414** | Feature Scaling | `IT25101414_Scaling.ipynb` |
-| Member 6 | **IT25101463** | Categorical Encoding | `IT25101463_Encoding.ipynb` |
+  Member 2          **IT25100689**    Class Balancing   `IT25100689_Class_Balancing.ipynb`
+                                      using SMOTE       
 
----
+  Member 3          **IT25100885**    Outlier Analysis  `IT25100885_Outlier_Removal.ipynb`
+                                      and Treatment     
 
-# 5. Individual Contributions
+  Member 4          **IT25101235**    Feature           `IT25101235_Feature_Engineering.ipynb`
+                                      Engineering /     
+                                      Feature Selection 
 
-## 5.1 IT25100604 – Data Cleaning and Initial Validation
+  Member 5          **IT25101414**    Feature Scaling   `IT25101414_Scaling.ipynb`
+
+  Member 6          **IT25101463**    Categorical       `IT25101463_Encoding.ipynb`
+                                      Encoding          
+  ----------------------------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+# 5. Preprocessing Contributions
+
+## 5.1 IT25100604 -- Data Cleaning
 
 **Notebook:** `notebooks/IT25100604_Data_Cleaning.ipynb`
 
-The data-cleaning stage validates the raw dataset before later preprocessing is performed.
+The cleaning stage checks:
 
-The following checks were performed:
+-   Missing values
+-   Duplicate observations
+-   Categorical consistency
+-   Numerical validity
+-   Negative values
+-   Infinite values
+-   Clearly impossible numerical values
+-   Initial target distribution
 
-- Missing values
-- Duplicate observations
-- Categorical-value consistency
-- Numerical ranges
-- Negative values
-- Infinite values
-- Clearly impossible numerical values
-- Initial target distribution
+### Findings
 
-### Cleaning findings
+-   No missing values were detected.
+-   No duplicate observations were identified.
+-   No apparent categorical inconsistencies were detected.
+-   No negative or infinite numerical values were detected.
+-   No clearly impossible numerical values were identified during
+    initial validation.
+-   Statistical outliers were investigated separately rather than
+    removed during initial cleaning.
+-   Encoding and scaling were kept as later preprocessing stages.
+-   Original numerical precision was preserved.
 
-- No missing values were detected.
-- No duplicate observations were identified.
-- No apparent categorical inconsistencies were detected.
-- No negative or infinite numerical values were detected.
-- No clearly impossible numerical values were identified during initial validation.
-- Statistical outliers were not removed during initial cleaning because they were investigated separately in the outlier-analysis stage.
-- No encoding or scaling was performed during initial cleaning.
-- No numerical rounding was performed at the initial cleaning stage.
+These findings are documented in
+`results/logs/data_cleaning_decisions.md`.
+fileciteturn31file1L68-L110
 
-The cleaned dataset is saved as:
+**Output:** `results/outputs/student_burnout_clean.csv`
 
-`results/outputs/student_burnout_clean.csv`
+------------------------------------------------------------------------
 
-A detailed record of the decisions is stored in:
-
-`results/logs/data_cleaning_decisions.md`
-
----
-
-## 5.2 IT25100689 – Class Balancing using SMOTE
-
-**Notebook:** `notebooks/IT25100689_Class_Balancing.ipynb`
-
-The class-balancing stage addresses the severe imbalance in the `risk_level` classification target.
-
-### Original class distribution
-
-| Risk Level | Count |
-|---|---:|
-| Low | 1,529 |
-| Medium | 447 |
-| High | 24 |
-| **Total** | **2,000** |
-
-The very small number of High-risk observations can cause a classification model to favour the majority Low-risk class. Therefore, **SMOTE (Synthetic Minority Over-sampling Technique)** is applied to the training data.
-
-### Leakage prevention
-
-The data is first separated into training and testing sets using:
-
-- 80% training data
-- 20% testing data
-- Stratified splitting
-- `random_state=42`
-
-SMOTE is applied **only to the training set**. The test set remains untouched so that it continues to represent unseen data for model evaluation.
-
-`burnout_score` is excluded from classification predictors because it directly determines `risk_level`, making it a source of target leakage.
-
-### SMOTE settings
-
-- `random_state=42`
-- `k_neighbors=5`
-- Applied only to training data
-
-### Result
-
-Before SMOTE:
-
-- Training observations: 1,600
-- Low: 1,223
-- Medium: 358
-- High: 19
-
-After SMOTE:
-
-- Training observations: 3,669
-- Low: 1,223
-- Medium: 1,223
-- High: 1,223
-
-The test set remains:
-
-- 400 observations
-- Untouched by SMOTE
-
-The class distribution visualization is stored in:
-
-`results/eda_visualizations/smote_class_distribution.png`
-
-SMOTE-related decisions are documented in:
-
-`results/logs/smote_decisions.md`
-
----
-
-## 5.3 IT25100885 – Outlier Analysis and Treatment
+## 5.2 IT25100885 -- Outlier Analysis
 
 **Notebook:** `notebooks/IT25100885_Outlier_Removal.ipynb`
 
-This stage investigates statistical outliers in the numerical variables using the **Interquartile Range (IQR)** method.
+Potential numerical outliers are investigated using the **Interquartile
+Range (IQR)** method and the 1.5 × IQR rule.
 
-The analysis uses the 1.5 × IQR rule to identify potential outliers.
+The analysis maintains both original-precision and rounded-precision
+versions.
 
-The notebook also creates a rounded version of the dataset for comparison while preserving the original-precision dataset separately.
+The final decision was to retain observations rather than remove rows
+solely because they were statistically flagged as outliers.
 
-### Rounding used for the comparison dataset
+**Outputs:**
 
-Integer rounding was applied to:
+-   `student_burnout_clean_rounded.csv`
+-   `student_burnout_outlier_treated_original.csv`
+-   `student_burnout_outlier_treated_rounded.csv`
 
-- `age`
-- `academic_year`
-- `exam_pressure`
-- `stress_level`
-- `anxiety_score`
-- `depression_score`
-- `social_support`
-- `financial_stress`
-- `family_expectation`
+**Visualizations:**
 
-Nearest 0.5 rounding was applied to:
+-   `boxplots_original.png`
+-   `boxplots_rounded.png`
+-   `distributions_original.png`
+-   `distributions_rounded.png`
 
-- `study_hours_per_day`
-- `sleep_hours`
-- `physical_activity`
-- `screen_time`
+**Decision log:** `results/logs/outlier_treatment_decisions.md`
 
-One-decimal rounding was applied to:
+------------------------------------------------------------------------
 
-- `academic_performance`
-
-The outlier analysis did **not** automatically remove every statistical outlier. The final treatment decision retained the observations rather than deleting rows solely because they were statistically flagged.
-
-Outputs include:
-
-- `results/outputs/student_burnout_clean_rounded.csv`
-- `results/outputs/student_burnout_outlier_treated_original.csv`
-- `results/outputs/student_burnout_outlier_treated_rounded.csv`
-
-The corresponding visualizations include:
-
-- `results/eda_visualizations/boxplots_original.png`
-- `results/eda_visualizations/boxplots_rounded.png`
-- `results/eda_visualizations/distributions_original.png`
-- `results/eda_visualizations/distributions_rounded.png`
-
-The decisions are documented in:
-
-`results/logs/outlier_treatment_decisions.md`
-
----
-
-## 5.4 IT25101235 – Feature Engineering / Feature Selection
+## 5.3 IT25101235 -- Feature Engineering / Selection
 
 **Notebook:** `notebooks/IT25101235_Feature_Engineering.ipynb`
 
-This stage investigates feature relationships, redundancy, and target leakage before model development.
+The feature-selection stage investigates redundancy, relationships,
+derived variables, and potential target leakage.
 
-### Features excluded for classification
+### Excluded from the classification predictor set
 
-The following variables were identified as inappropriate, redundant, or potentially problematic for classification:
+-   `burnout_score` --- directly determines `risk_level`.
+-   `mental_health_index` --- redundant composite measure.
+-   `internet_usage` --- highly correlated with `screen_time`.
+-   `dropout_risk` --- treated conservatively as an outcome/proxy
+    variable.
+-   `age_group` --- derived from `age`.
+-   `stress_group` --- derived from `stress_level`.
+-   `support_group` --- derived from `social_support`.
 
-- `burnout_score` – directly determines `risk_level` and therefore creates target leakage.
-- `mental_health_index` – an exact composite/redundant measure.
-- `internet_usage` – highly correlated with `screen_time`.
-- `dropout_risk` – treated conservatively as an outcome/proxy variable.
-- `age_group` – derived/redundant representation of age.
-- `stress_group` – derived/redundant representation of stress level.
-- `support_group` – derived/redundant representation of social support.
+### Retained raw classification predictors
 
-### Retained classification predictors
+``` text
+age
+gender
+academic_year
+study_hours_per_day
+exam_pressure
+academic_performance
+stress_level
+anxiety_score
+depression_score
+sleep_hours
+physical_activity
+social_support
+screen_time
+financial_stress
+family_expectation
+```
 
-The retained raw predictors are:
+After one-hot encoding `gender`, the classification feature matrix
+contains 17 predictor columns.
 
-1. `age`
-2. `gender`
-3. `academic_year`
-4. `study_hours_per_day`
-5. `exam_pressure`
-6. `academic_performance`
-7. `stress_level`
-8. `anxiety_score`
-9. `depression_score`
-10. `sleep_hours`
-11. `physical_activity`
-12. `social_support`
-13. `screen_time`
-14. `financial_stress`
-15. `family_expectation`
+**Decision file:** `results/outputs/feature_decisions.csv`
 
-After one-hot encoding `gender`, the classification feature matrix contains **17 predictor columns**.
+**Log:** `results/logs/feature_selection_findings.md`
 
-Feature-selection decisions are saved in:
+------------------------------------------------------------------------
 
-`results/outputs/feature_decisions.csv`
-
-The feature-selection findings are documented in:
-
-`results/logs/feature_selection_findings.md`
-
----
-
-## 5.5 IT25101414 – Feature Scaling
-
-**Notebook:** `notebooks/IT25101414_Scaling.ipynb`
-
-The scaling stage prepares numerical predictors so that features measured on different numerical ranges can be used appropriately by machine-learning algorithms that are sensitive to feature scale.
-
-`StandardScaler` is used for the numerical features.
-
-The numerical variables scaled include:
-
-- `age`
-- `academic_year`
-- `study_hours_per_day`
-- `exam_pressure`
-- `academic_performance`
-- `stress_level`
-- `anxiety_score`
-- `depression_score`
-- `sleep_hours`
-- `physical_activity`
-- `social_support`
-- `screen_time`
-- `financial_stress`
-- `family_expectation`
-
-The gender one-hot columns are not treated as continuous numerical measurements for scaling.
-
-### Leakage-safe scaling
-
-For the final classification preparation:
-
-1. The dataset is split into training and testing sets.
-2. `StandardScaler` is fitted using training data only.
-3. The fitted scaler is used to transform both training and test data.
-4. Test information is therefore not used to calculate the training scaling parameters.
-
-The resulting matrices include:
-
-- `results/outputs/X_train_scaled.csv`
-- `results/outputs/X_test_scaled.csv`
-
-The scaling visualization is stored in:
-
-`results/eda_visualizations/scaling_before_after.png`
-
----
-
-## 5.6 IT25101463 – Categorical Encoding
+## 5.4 IT25101463 -- Categorical Encoding
 
 **Notebook:** `notebooks/IT25101463_Encoding.ipynb`
 
-The encoding stage converts categorical variables into representations suitable for machine-learning algorithms.
-
 ### Gender
 
-`gender` is encoded using **One-Hot Encoding**.
+One-hot encoding produces:
 
-The resulting columns are:
+``` text
+gender_Female
+gender_Male
+gender_Other
+```
 
-- `gender_Female`
-- `gender_Male`
-- `gender_Other`
-
-This avoids imposing an artificial numerical ranking on the gender categories.
+This avoids imposing an artificial order on the nominal categories.
 
 ### Academic year
 
-`academic_year` is retained as an ordinal integer because the academic-year values represent an ordered progression.
+`academic_year` is retained as an ordinal integer because the
+academic-year values represent an ordered progression.
 
 ### Risk level
 
-For classification, `risk_level` is mapped to numerical labels:
+For classification:
 
-- Low → 0
-- Medium → 1
-- High → 2
+``` text
+Low    → 0
+Medium → 1
+High   → 2
+```
 
-This encoding is used for the target variable and does not imply that the categories are continuous measurements.
+This is a target-label representation rather than a claim that the
+categories form a continuous numerical scale.
 
 ### Burnout score
 
-`burnout_score` remains continuous and is therefore suitable as a regression target without categorical encoding.
+`burnout_score` remains continuous when used as a regression target.
 
-Encoded datasets are saved as:
+**Outputs:**
 
-- `results/outputs/student_burnout_encoded_original.csv`
-- `results/outputs/student_burnout_encoded_rounded.csv`
+-   `student_burnout_encoded_original.csv`
+-   `student_burnout_encoded_rounded.csv`
 
-Encoding decisions are saved in:
+**Decision file:** `results/outputs/encoding_decisions.csv`
 
-`results/outputs/encoding_decisions.csv`
+------------------------------------------------------------------------
 
----
+## 5.5 IT25101414 -- Feature Scaling
+
+**Notebook:** `notebooks/IT25101414_Scaling.ipynb`
+
+`StandardScaler` is used for the numerical predictor features.
+
+The 14 scaled numerical columns are:
+
+``` text
+age
+academic_year
+study_hours_per_day
+exam_pressure
+academic_performance
+stress_level
+anxiety_score
+depression_score
+sleep_hours
+physical_activity
+social_support
+screen_time
+financial_stress
+family_expectation
+```
+
+The one-hot gender columns are kept as binary indicators rather than
+scaled as continuous measurements.
+
+### Exploratory full-dataset scaling
+
+The notebook retains:
+
+-   `student_burnout_full_data_scaled_original.csv`
+-   `student_burnout_full_data_scaled_rounded.csv`
+
+These are exploratory/reference outputs and are **not used as the final
+modelling inputs**.
+
+### Final leakage-safe scaling
+
+For each branch, the train/test split is created first. `StandardScaler`
+is fitted only on the training data and then used to transform the
+corresponding test data.
+
+**Original precision:**
+
+-   `X_train_scaled_original.csv`
+-   `X_test_scaled_original.csv`
+-   `y_train_original.csv`
+-   `y_test_original.csv`
+
+**Rounded precision:**
+
+-   `X_train_scaled_rounded.csv`
+-   `X_test_scaled_rounded.csv`
+-   `y_train_rounded.csv`
+-   `y_test_rounded.csv`
+
+------------------------------------------------------------------------
+
+## 5.6 IT25100689 -- Class Balancing with SMOTE
+
+**Notebook:** `notebooks/IT25100689_Class_Balancing.ipynb`
+
+The classification target `risk_level` is severely imbalanced:
+
+  Risk Level         Count
+  ------------ -----------
+  Low                1,529
+  Medium               447
+  High                  24
+  **Total**      **2,000**
+
+SMOTE is applied to the **training data only** after the required
+preprocessing and scaling.
+
+### Settings
+
+-   `random_state=42`
+-   `k_neighbors=5`
+
+### Before SMOTE
+
+  Class         Training count
+  ----------- ----------------
+  Low                    1,223
+  Medium                   358
+  High                      19
+  **Total**          **1,600**
+
+### After SMOTE
+
+  Class         Training count
+  ----------- ----------------
+  Low                    1,223
+  Medium                 1,223
+  High                   1,223
+  **Total**          **3,669**
+
+The test set remains at 400 observations and is not oversampled.
+
+**Outputs:**
+
+-   `X_train_smote_original.csv`
+-   `y_train_smote_original.csv`
+-   `X_train_smote_rounded.csv`
+-   `y_train_smote_rounded.csv`
+
+**Visualization:**
+`results/eda_visualizations/smote_class_distribution.png`
+
+**Decision log:** `results/logs/smote_decisions.md`
+
+------------------------------------------------------------------------
 
 # 6. Exploratory Data Analysis
 
-Exploratory data analysis is used to understand the structure, distributions, relationships, and potential problems in the dataset before machine-learning modelling.
+EDA is used to understand the structure, distributions, relationships,
+potential outliers, class imbalance, and effects of preprocessing.
 
-The repository contains visualizations covering areas such as:
-
-- Target distribution
-- Categorical distributions
-- Categorical variables versus the target
-- Numerical distributions
-- Boxplots
-- Correlation relationships
-- Feature-type distribution
-- Scaling before and after transformation
-- SMOTE class distribution
-- Encoding-related distributions
-- Feature-engineering correlation analysis
-
-The main visualization directory is:
+Visualizations are stored in:
 
 `results/eda_visualizations/`
 
-### Important EDA finding: class imbalance
+The repository contains visualizations covering areas such as:
 
-The `risk_level` target is highly imbalanced:
+-   Feature-type distribution
+-   Numerical distributions
+-   Numerical boxplots
+-   Categorical distributions
+-   Categorical variables versus `risk_level`
+-   Correlation analysis
+-   Feature-selection relationships
+-   Scaling before/after transformation
+-   SMOTE class distribution
+-   Encoding-related analysis
 
-- Low: 1,529
-- Medium: 447
-- High: 24
+The assignment requires each member to present at least one EDA
+visualization and interpret it as part of their preprocessing
+contribution. fileciteturn31file0L21-L40
 
-This finding motivated the later class-balancing stage using SMOTE.
-
-Each member is expected to present at least one visualization relevant to their preprocessing contribution and explain the pattern shown by that visualization.
-
----
+------------------------------------------------------------------------
 
 # 7. Classification and Regression Targets
-
-The project considers two different predictive tasks.
 
 ## Classification
 
 **Target:** `risk_level`
 
-The target has three categories:
+Classes:
 
-- Low
-- Medium
-- High
+-   Low
+-   Medium
+-   High
 
-For machine-learning processing, these are encoded as:
+For classification processing:
 
-- Low = 0
-- Medium = 1
-- High = 2
+``` text
+Low    = 0
+Medium = 1
+High   = 2
+```
 
 ### Classification leakage prevention
 
-`burnout_score` is not used as a classification predictor because `risk_level` is directly determined by burnout score. Including it would allow the model to obtain information about the target that would not represent a legitimate independent predictor.
+`burnout_score` is excluded from classification predictors because it
+directly determines `risk_level`.
 
-Other outcome/proxy and redundant variables are also excluded according to the feature-selection decisions.
+Other redundant, derived, or outcome/proxy variables are excluded
+according to the feature-selection decisions.
 
 ## Regression
 
 **Target:** `burnout_score`
 
-`burnout_score` is treated as a continuous target for the regression task.
+`burnout_score` remains a continuous variable when it is used as a
+regression target.
 
-The regression and classification tasks must keep their target-specific feature preparation separate so that information from one target is not incorrectly used to predict the other.
+The feature preparation for classification and regression should remain
+target-specific so that one target is not inadvertently used as a
+predictor of itself.
 
----
+------------------------------------------------------------------------
 
 # 8. Integrated Preprocessing Pipeline
 
-The group-level preprocessing workflow is implemented in:
+The integrated pipeline is implemented in:
 
 `notebooks/group_pipeline.ipynb`
 
-The overall flow is:
+The overall workflow is:
 
-```text
+``` text
 Raw Dataset
     ↓
-Data Cleaning and Validation
+Data Cleaning / Validation
     ↓
 Outlier Analysis / Treatment
     ↓
-Original and Rounded Dataset Versions
+Original + Rounded Versions
     ↓
-Feature Selection / Feature Engineering
+Feature Selection
     ↓
 Categorical Encoding
     ↓
-Stratified Train/Test Split
+80/20 Stratified Train/Test Split
     ↓
-Feature Scaling
+StandardScaler
     ↓
 SMOTE on Training Data Only
     ↓
-Final Prepared Classification Data
+Final Classification Data
+    ↓
+Machine-Learning Modelling
 ```
 
-The integrated pipeline combines the individual contributions into one logical workflow.
+The group pipeline integrates the individual preprocessing contributions
+into one logical workflow.
 
----
+------------------------------------------------------------------------
 
 # 9. Train/Test Split
 
-The classification preparation uses a single reproducible 80/20 stratified train/test split.
+The classification preparation uses a reproducible **80/20 stratified
+split**.
 
-### Split settings
+### Settings
 
-- Training set: 80%
-- Testing set: 20%
-- Random state: `42`
-- Stratification: enabled using `risk_level`
+-   Training: 80%
+-   Testing: 20%
+-   `random_state=42`
+-   Stratification: `risk_level`
 
 This produces:
 
-- 1,600 training observations before SMOTE
-- 400 testing observations
+-   1,600 training observations before SMOTE
+-   400 testing observations
 
-The same reproducible split is used for the original-precision and rounded data versions.
+The same train/test indices are used for the original and rounded
+branches so that later comparisons use the same observations.
 
-The **group pipeline is the final source of truth for the integrated train/test split**. Individual notebooks may reproduce the same split for demonstration or validation, but the project does not intend to create multiple unrelated official splits.
-
----
+------------------------------------------------------------------------
 
 # 10. Data Leakage Prevention
 
-Avoiding data leakage is an important part of the preprocessing workflow.
-
-The project follows these principles:
-
-### Train/test split before learned preprocessing
-
-The final classification workflow separates training and test data before fitting transformations that learn parameters from the data.
+The project uses the following safeguards:
 
 ### Scaling
 
-`StandardScaler` is fitted only on the training data and then applied to the test data.
+`StandardScaler` is fitted only on the training data and then applied to
+the corresponding test data.
 
 ### SMOTE
 
-SMOTE is applied only to the training data. The test data remains untouched.
+SMOTE is applied only to training data.
+
+### Test set
+
+The test set is not oversampled and is retained as unseen data for later
+model evaluation.
 
 ### Target leakage
 
-`burnout_score` is excluded from classification predictors because it directly determines `risk_level`.
+`burnout_score` is excluded from the classification predictor set
+because it directly determines `risk_level`.
 
-### Test-set protection
+------------------------------------------------------------------------
 
-The test set is retained as unseen data for later model evaluation.
+# 11. Original and Rounded Versions
 
----
+Two precision conditions are maintained:
 
-# 11. Original and Rounded Dataset Versions
+### Original precision
 
-Two versions of the processed data are maintained where applicable:
+The original numerical precision is preserved.
 
-1. **Original precision** – numerical precision from the raw dataset is preserved.
-2. **Rounded version** – selected numerical variables are rounded according to the rounding rules defined in the outlier/preprocessing analysis.
+### Rounded precision
 
-This allows the group to compare the effect of rounding without overwriting the original numerical precision.
+Selected numerical variables are rounded according to the documented
+rounding rules.
 
-The original-precision version is not discarded.
+Both branches use the same train/test observations. This allows the
+effect of numerical rounding to be examined without changing the
+underlying train/test membership.
 
----
+------------------------------------------------------------------------
 
 # 12. Repository Structure
 
-The repository follows the structure required for the group deliverable:
+The assignment specifies a repository containing a README, raw data, one
+preprocessing notebook per member, the integrated group pipeline, EDA
+visualizations, optional logs, and processed outputs.
+fileciteturn31file0L47-L58
 
-```text
+``` text
 Student_burnout_analysis/
 │
 ├── README.md
@@ -576,342 +579,249 @@ Student_burnout_analysis/
 │   ├── IT25101463_Encoding.ipynb
 │   └── group_pipeline.ipynb
 │
-├── results/
-│   ├── eda_visualizations/
-│   │   ├── boxplots_original.png
-│   │   ├── boxplots_rounded.png
-│   │   ├── categorical_distributions.png
-│   │   ├── categorical_vs_target.png
-│   │   ├── distributions_original.png
-│   │   ├── distributions_rounded.png
-│   │   ├── encoded_feature_correlation_matrix.png
-│   │   ├── encoding_distributions.png
-│   │   ├── feature_engineering_correlation_heatmap.png
-│   │   ├── feature_type_distribution.png
-│   │   ├── scaling_before_after.png
-│   │   ├── smote_class_distribution.png
-│   │   └── target_distribution.png
-│   │
-│   ├── logs/
-│   │   ├── categorical_eda_target_analysis.md
-│   │   ├── data_cleaning_decisions.md
-│   │   ├── encoding_decisions.md
-│   │   ├── feature_selection_findings.md
-│   │   ├── outlier_treatment_decisions.md
-│   │   └── smote_decisions.md
-│   │
-│   └── outputs/
-│       ├── student_burnout_clean.csv
-│       ├── student_burnout_clean_rounded.csv
-│       ├── student_burnout_encoded_original.csv
-│       ├── student_burnout_encoded_rounded.csv
-│       ├── student_burnout_outlier_treated_original.csv
-│       ├── student_burnout_outlier_treated_rounded.csv
-│       ├── student_burnout_scaled_original.csv
-│       ├── student_burnout_scaled_rounded.csv
-│       ├── X_train_scaled.csv
-│       ├── X_test_scaled.csv
-│       ├── X_train_smote_original.csv
-│       ├── X_train_smote_rounded.csv
-│       ├── X_test_final_original.csv
-│       ├── X_test_final_rounded.csv
-│       ├── y_train_smote_original.csv
-│       ├── y_train_smote_rounded.csv
-│       ├── y_test_original.csv
-│       ├── y_test_rounded.csv
-│       ├── feature_decisions.csv
-│       └── encoding_decisions.csv
+└── results/
+    ├── eda_visualizations/
+    ├── logs/
+    └── outputs/
 ```
 
-The assignment specification requires a README containing the project overview, dataset details, member roles, and instructions for running the code, together with individual member notebooks, an integrated pipeline, EDA visualizations, optional logs, and processed outputs. fileciteturn24file0L47-L58
+------------------------------------------------------------------------
 
----
+# 13. Main Output Files
 
-# 13. Output Files
+## Cleaning and feature decisions
 
-Important generated outputs include:
+``` text
+student_burnout_clean.csv
+student_burnout_clean_rounded.csv
+student_burnout_outlier_treated_original.csv
+student_burnout_outlier_treated_rounded.csv
+student_burnout_encoded_original.csv
+student_burnout_encoded_rounded.csv
+feature_decisions.csv
+encoding_decisions.csv
+```
 
-| Output | Purpose |
-|---|---|
-| `student_burnout_clean.csv` | Dataset after initial cleaning/validation |
-| `student_burnout_clean_rounded.csv` | Rounded comparison dataset |
-| `student_burnout_outlier_treated_original.csv` | Original-precision outlier-stage dataset |
-| `student_burnout_outlier_treated_rounded.csv` | Rounded outlier-stage dataset |
-| `student_burnout_encoded_original.csv` | Encoded original-precision dataset |
-| `student_burnout_encoded_rounded.csv` | Encoded rounded dataset |
-| `student_burnout_scaled_original.csv` | Scaled original-precision data |
-| `student_burnout_scaled_rounded.csv` | Scaled rounded data |
-| `X_train_scaled.csv` | Scaled training predictors |
-| `X_test_scaled.csv` | Scaled testing predictors |
-| `X_train_smote_original.csv` | SMOTE-balanced original training predictors |
-| `X_train_smote_rounded.csv` | SMOTE-balanced rounded training predictors |
-| `X_test_final_original.csv` | Final original-precision test predictors |
-| `X_test_final_rounded.csv` | Final rounded test predictors |
-| `y_train_smote_original.csv` | Balanced original training target |
-| `y_train_smote_rounded.csv` | Balanced rounded training target |
-| `y_test_original.csv` | Original test target |
-| `y_test_rounded.csv` | Rounded test target |
-| `feature_decisions.csv` | Feature-selection decisions |
-| `encoding_decisions.csv` | Encoding decisions |
+## Exploratory scaling
 
----
+``` text
+student_burnout_full_data_scaled_original.csv
+student_burnout_full_data_scaled_rounded.csv
+```
 
-# 14. Visualization Outputs
+These are retained for exploratory/reference purposes and are not the
+final modelling inputs.
 
-The `results/eda_visualizations/` directory contains the project's generated visualizations.
+## Leakage-safe scaled data
 
-Examples include:
+``` text
+X_train_scaled_original.csv
+X_test_scaled_original.csv
+y_train_original.csv
+y_test_original.csv
 
-- `target_distribution.png` – distribution of the classification target.
-- `categorical_distributions.png` – distributions of selected categorical variables.
-- `categorical_vs_target.png` – relationships between categorical variables and `risk_level`.
-- `distributions_original.png` – numerical distributions before rounding.
-- `distributions_rounded.png` – numerical distributions after rounding.
-- `boxplots_original.png` – numerical boxplots for the original data.
-- `boxplots_rounded.png` – numerical boxplots for the rounded data.
-- `feature_engineering_correlation_heatmap.png` – correlation analysis used during feature selection.
-- `encoded_feature_correlation_matrix.png` – correlation analysis after encoding.
-- `scaling_before_after.png` – comparison before and after scaling.
-- `smote_class_distribution.png` – class distribution before and after SMOTE.
+X_train_scaled_rounded.csv
+X_test_scaled_rounded.csv
+y_train_rounded.csv
+y_test_rounded.csv
+```
 
----
+## SMOTE-balanced training data
 
-# 15. How to Run the Project
+``` text
+X_train_smote_original.csv
+y_train_smote_original.csv
+
+X_train_smote_rounded.csv
+y_train_smote_rounded.csv
+```
+
+------------------------------------------------------------------------
+
+# 14. How to Run
 
 ## Requirements
 
 Python 3.x is recommended.
 
-Install the main libraries used by the notebooks:
+Install the main packages:
 
-```bash
+``` bash
 pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn jupyter
 ```
 
 ## Open the project
 
-Clone or download the repository and open the project folder in VS Code or another Jupyter-compatible environment.
+Open the `Student_burnout_analysis` folder in VS Code or another
+Jupyter-compatible environment.
 
-The notebooks use **project-relative paths** rather than computer-specific absolute paths wherever possible. This allows the project to be run on different computers without changing paths manually.
+The notebooks use project-relative paths so that they can be run without
+computer-specific Windows paths.
 
-## Recommended execution order
+## Recommended individual notebook order
 
-Run the individual notebooks in the following conceptual order:
+1.  `IT25100604_Data_Cleaning.ipynb`
+2.  `IT25100885_Outlier_Removal.ipynb`
+3.  `IT25101235_Feature_Engineering.ipynb`
+4.  `IT25101463_Encoding.ipynb`
+5.  `IT25101414_Scaling.ipynb`
+6.  `IT25100689_Class_Balancing.ipynb`
 
-1. `IT25100604_Data_Cleaning.ipynb`
-2. `IT25100885_Outlier_Removal.ipynb`
-3. `IT25101235_Feature_Engineering.ipynb`
-4. `IT25101463_Encoding.ipynb`
-5. `IT25101414_Scaling.ipynb`
-6. `IT25100689_Class_Balancing.ipynb`
-7. `group_pipeline.ipynb`
+The integrated workflow is represented by:
 
-The `group_pipeline.ipynb` notebook represents the integrated workflow and should be treated as the final combined preprocessing pipeline.
+7.  `group_pipeline.ipynb`
 
----
+------------------------------------------------------------------------
 
-# 16. Important Processing Decisions
+# 15. Important Processing Decisions
 
-### No missing-value imputation
+### Missing values
 
 No missing values were found, so imputation was unnecessary.
 
-### No duplicate removal
+### Duplicates
 
 No duplicate observations were found.
 
-### No automatic deletion of statistical outliers
+### Statistical outliers
 
-Potential outliers were investigated using IQR-based analysis. The final decision was to retain the observations rather than remove them solely because they were statistically flagged.
+Potential outliers were investigated using IQR-based analysis.
+Observations were not removed solely because they were statistically
+flagged.
 
-### No unnecessary encoding during cleaning
+### Feature selection
 
-Encoding was kept as a separate preprocessing stage.
+Redundant, derived, or leakage-prone variables were excluded from the
+classification predictor set.
 
-### No unnecessary scaling during cleaning
+### Encoding
 
-Scaling was kept as a separate preprocessing stage.
+Gender uses one-hot encoding. Academic year retains its ordered
+representation. The classification target uses numerical labels.
 
-### Class imbalance handled separately
+### Scaling
 
-The original imbalance was preserved during cleaning and addressed later during classification preparation using SMOTE on training data only.
+StandardScaler is used for the selected numerical predictor features.
+The final scaler is fitted using training data only.
 
-### Feature leakage prevention
+### Class imbalance
 
-Features that directly determine the classification target or act as inappropriate outcome proxies were excluded from the classification predictors.
+The original imbalance is preserved until the training stage. SMOTE is
+then applied only to the training data.
 
----
+### Precision comparison
 
-# 17. Current Classification Feature Set
+Original and rounded branches are maintained separately and use the same
+train/test observations.
 
-Before one-hot encoding, the selected classification predictors are:
+------------------------------------------------------------------------
 
-```text
-age
-gender
-academic_year
-study_hours_per_day
-exam_pressure
-academic_performance
-stress_level
-anxiety_score
-depression_score
-sleep_hours
-physical_activity
-social_support
-screen_time
-financial_stress
-family_expectation
-```
+# 16. Reproducibility
 
-After one-hot encoding `gender`, the feature matrix contains 17 predictor columns.
+Fixed random states are used where stochastic operations are required:
 
-The classification target is:
+-   Train/test split: `random_state=42`
+-   SMOTE: `random_state=42`
+-   Stratified splitting based on `risk_level`
 
-```text
-risk_level
-```
+The same train/test membership is maintained for the original and
+rounded branches.
 
-The following variables are not used as classification predictors:
+------------------------------------------------------------------------
 
-```text
-burnout_score
-mental_health_index
-internet_usage
-dropout_risk
-age_group
-stress_group
-support_group
-```
+# 17. Progress Review / Viva
 
----
+The assignment requires each group member to:
 
-# 18. Reproducibility
+1.  Explain their preprocessing technique.
+2.  Justify why it was needed.
+3.  Show the implementation and output.
+4.  Present at least one EDA visualization.
+5.  Interpret the visualization.
 
-The project uses fixed random seeds where stochastic operations are required.
+The group must also demonstrate a combined preprocessing pipeline that
+integrates the members' work. fileciteturn31file0L21-L40
 
-In particular:
+------------------------------------------------------------------------
 
-- Train/test splitting uses `random_state=42`.
-- SMOTE uses `random_state=42`.
-- Stratification is used for the classification split.
+# 18. Future Machine-Learning Work
 
-These settings allow the group to reproduce the same train/test membership and SMOTE results when the same data and preprocessing steps are used.
+The current repository prepares the data for the subsequent modelling
+stage.
 
----
+Future work includes:
 
-# 19. Viva / Progress Review Preparation
+-   Classification model development.
+-   Regression model development where required.
+-   Hyperparameter tuning.
+-   Cross-validation.
+-   Model evaluation using appropriate metrics.
+-   Model comparison.
+-   Interpretation of final model results.
 
-The progress review requires each group member to present at least one preprocessing technique. Each member should be able to:
+No final model performance claims are made in this README until those
+stages have been completed.
 
-1. Explain the preprocessing technique.
-2. Explain why the technique was relevant to this dataset.
-3. Show the implementation/code.
-4. Show the resulting output.
-5. Present at least one EDA visualization.
-6. Interpret the visualization.
+------------------------------------------------------------------------
 
-The group must also demonstrate that the individual contributions have been integrated into a logical combined preprocessing pipeline. fileciteturn24file0L21-L40
+# 19. Final Status
 
-The repository structure and naming convention are designed to support this requirement. fileciteturn24file0L47-L58
+### Completed
 
----
+-   [x] Raw dataset included
+-   [x] Data cleaning and validation
+-   [x] Initial EDA
+-   [x] Numerical outlier analysis
+-   [x] Original and rounded data versions
+-   [x] Feature selection and leakage analysis
+-   [x] Categorical encoding
+-   [x] Train/test split
+-   [x] Numerical scaling
+-   [x] SMOTE class balancing
+-   [x] EDA visualizations
+-   [x] Individual preprocessing notebooks
+-   [x] Integrated preprocessing pipeline
+-   [x] Preprocessing decision logs
 
-# 20. Future Machine-Learning Work
+### Subsequent stage
 
-The preprocessing stage prepares the data for the subsequent machine-learning phase of the assignment.
+-   [ ] Machine-learning model development
+-   [ ] Hyperparameter tuning
+-   [ ] Cross-validation
+-   [ ] Model evaluation
+-   [ ] Model comparison
+-   [ ] Final interpretation
 
-The next stages will involve:
+------------------------------------------------------------------------
 
-- Selecting appropriate machine-learning algorithms.
-- Building classification and/or regression models relevant to the defined targets.
-- Creating appropriate preprocessing/model pipelines.
-- Performing hyperparameter tuning where required.
-- Evaluating models using metrics appropriate to each task.
-- Using cross-validation where required.
-- Comparing model performance.
-- Interpreting the final results.
+# 20. Group Information
 
-Model algorithms and final performance values are intentionally not claimed in this README until the model-development and evaluation stages have been completed.
+**Module:** IT2011 -- Artificial Intelligence and Machine Learning
 
----
+**Academic Year:** Year 2 Semester 1 -- 2026
 
-# 21. Project Limitations and Considerations
-
-The main considerations identified during preprocessing are:
-
-- Severe class imbalance in `risk_level`.
-- Potential target leakage through `burnout_score`.
-- Redundant or derived features.
-- Statistical outliers in numerical variables.
-- The need to prevent information leakage during scaling and class balancing.
-- The need to maintain a single consistent train/test split for the integrated workflow.
-
-These issues are addressed through the preprocessing decisions documented throughout the project.
-
----
-
-# 22. AI Usage
-
-AI tools may be used as permitted by the course requirements for assistance with understanding concepts, debugging, improving code, and documenting the project.
-
-Any AI assistance used by the group should be disclosed according to the assignment's requirements. The group remains responsible for understanding, verifying, testing, and explaining all submitted code and results.
-
----
-
-# 23. Final Project Status
-
-### Completed preprocessing components
-
-- [x] Raw dataset included
-- [x] Initial data validation and cleaning
-- [x] Missing-value investigation
-- [x] Duplicate investigation
-- [x] Categorical consistency checks
-- [x] Numerical validity checks
-- [x] Outlier analysis
-- [x] Original and rounded data versions
-- [x] Feature selection / leakage analysis
-- [x] Categorical encoding
-- [x] Train/test split
-- [x] Numerical scaling
-- [x] Class balancing using SMOTE
-- [x] EDA visualizations
-- [x] Individual preprocessing notebooks
-- [x] Integrated group preprocessing pipeline
-
-### To be completed in later stages
-
-- [ ] Machine-learning model development
-- [ ] Hyperparameter tuning
-- [ ] Model evaluation
-- [ ] Cross-validation
-- [ ] Model comparison
-- [ ] Final interpretation of model results
-
----
-
-# 24. Contact / Group Information
-
-**Module:** IT2011 – Artificial Intelligence and Machine Learning  
-**Academic Year:** Year 2 Semester 1 – 2026  
 **Project:** Student Burnout Analysis
 
-### Group members
+  IT Number    Name           Contribution
+  ------------ -------------- -----------------------------------------
+  IT25100604   \[Add name\]   Data Cleaning and Initial Validation
+  IT25100689   Jeniviya       Class Balancing using SMOTE
+  IT25100885   \[Add name\]   Outlier Analysis and Treatment
+  IT25101235   \[Add name\]   Feature Engineering / Feature Selection
+  IT25101414   \[Add name\]   Feature Scaling
+  IT25101463   Anfas          Categorical Encoding
 
-| IT Number | Name | Contribution |
-|---|---|---|
-| IT25100604 | [Add name] | Data Cleaning and Initial Validation |
-| IT25100689 | Jeniviya | Class Balancing using SMOTE |
-| IT25100885 | [Add name] | Outlier Analysis and Treatment |
-| IT25101235 | [Add name] | Feature Engineering / Feature Selection |
-| IT25101414 | [Add name] | Feature Scaling |
-| IT25101463 | Anfas | Categorical Encoding |
-
----
+------------------------------------------------------------------------
 
 ## Summary
 
-This project establishes a reproducible preprocessing workflow for the Student Burnout Dataset. The dataset contains 2,000 observations and 23 variables. The preprocessing process validates the raw data, investigates outliers and feature relationships, removes inappropriate or redundant predictors for classification, encodes categorical variables, scales numerical predictors without using test information, and addresses severe class imbalance using SMOTE only on the training set.
+The project establishes a modular preprocessing workflow for the Student
+Burnout Dataset. It validates the raw data, investigates outliers and
+feature relationships, removes inappropriate or redundant classification
+predictors, encodes categorical variables, performs leakage-safe
+scaling, and addresses the severe `risk_level` class imbalance using
+SMOTE only on the training data.
 
-The individual preprocessing work is integrated through `notebooks/group_pipeline.ipynb`, while the individual notebooks provide evidence of each member's contribution and support the group's progress-review requirements.
+The six individual notebooks document the group members' preprocessing
+contributions, while `group_pipeline.ipynb` integrates the preprocessing
+stages into a single workflow.

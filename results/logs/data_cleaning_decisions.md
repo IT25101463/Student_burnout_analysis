@@ -104,16 +104,15 @@ The notebook previously referenced an outdated repository layout (`../../01_data
 - Cleaned output: `results/outputs/student_burnout_clean.csv`
 - EDA visualizations: `results/eda_visualizations/`
 
-### EDA Visualizations Created
+### EDA Visualization Created
 
-All saved to `results/eda_visualizations/`:
+The Data Cleaning notebook generated:
 
-- `risk_level_distribution.png` — bar chart of `risk_level` class counts and percentages; used to visualize target class imbalance.
-- `numerical_distributions.png` — histograms of all 18 numerical variables in a single compact multi-subplot figure; used to understand numerical feature distributions.
-- `numerical_boxplots.png` — boxplots of all numerical variables; used to visually identify potential statistical outliers for later investigation. No observations were removed at this stage.
-- `categorical_distributions.png` — count plots for `gender`, `academic_year`, `age_group`, `stress_group`, `support_group`, and `risk_level`; used to understand categorical feature frequencies.
-- `numerical_correlation_heatmap.png` — correlation heatmap computed on numerical variables only (no categorical encoding performed for this purpose); used to investigate relationships among numerical variables. Not used for feature removal.
-- `burnout_relationship_plots.png` — scatter plots of `stress_level`, `anxiety_score`, and `depression_score` against `burnout_score`; included because these are the conceptually central variables in a burnout dataset, and the plots provide a sanity check that they behave as expected (positive association with burnout) before downstream modeling work.
+- `results/eda_visualizations/feature_type_distribution.png` — summarizes the
+  number of numerical features, categorical features, and the target variable.
+
+Additional EDA visualizations are generated in the other members' preprocessing
+notebooks and are documented in their respective logs.
 
 ### Cleaned Dataset Output
 Saved to `results/outputs/student_burnout_clean.csv`. Reloaded and re-verified: shape (2000, 23), 0 missing values, 0 duplicate rows, 0 infinite values, target distribution unchanged, all 23 original columns retained.

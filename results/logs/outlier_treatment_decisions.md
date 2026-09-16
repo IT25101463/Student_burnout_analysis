@@ -4,7 +4,7 @@
 **Prepared by:** Rithika R.K.
 **Input datasets:**
 - `results/outputs/student_burnout_clean.csv` — Original precision
-- `results/outputs/student_burnout_clean_rounded.csv` — Rounded precisionoutputs/student_burnout_clean.csv` (original + rounded versions)
+- `results/outputs/student_burnout_clean_rounded.csv` — Rounded precision
 **Method:** IQR (Interquartile Range), 1.5× multiplier
 
 ---
