@@ -2,7 +2,9 @@
 
 **Notebook:** `notebooks/IT25100885_Outlier_Removal.ipynb`
 **Prepared by:** Rithika R.K.
-**Input dataset:** `C:/Users/geeth/Student_burnout_analysis/results/outputs/student_burnout_clean.csv` (original + rounded versions)
+**Input datasets:**
+- `results/outputs/student_burnout_clean.csv` — Original precision
+- `results/outputs/student_burnout_clean_rounded.csv` — Rounded precisionoutputs/student_burnout_clean.csv` (original + rounded versions)
 **Method:** IQR (Interquartile Range), 1.5× multiplier
 
 ---
@@ -133,4 +135,4 @@ No rows were removed and no values were capped in either version.
 - All flagged values were judged to be legitimate, plausible observations relevant to predicting burnout `risk_level`. **No outliers were removed or capped** in the final treatment plan.
 - The same treatment logic (retain-all) was applied consistently to both the **original-precision** and **rounded-precision** datasets, satisfying the group's requirement for a fair comparison between the two.
 
-*Note: `study_hours_per_day` and the remaining flagged columns were not each individually run through the row-level context comparison (Cell 13's style of check) that was done for `financial_stress`. If time allows, repeating that same related-column comparison for the higher-count columns (`social_support`: 53, `financial_stress` rounded: 49, `dropout_risk`: 18) would strengthen this documentation further.*
+*Note: `study_hours_per_day` and the remaining flagged columns were not each individually run through the row-level context comparison (Cell 13's style of check) that was done for `financial_stress`.*

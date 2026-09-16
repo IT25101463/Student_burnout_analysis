@@ -73,7 +73,7 @@ Both dataset versions were transformed using the exact same `BurnoutEncoder` pip
 
 1. **Notebook:** `notebooks/IT25101463_Encoding.ipynb`
 2. **Decision Log:** `results/logs/encoding_decisions.md`
-3. **Decisions CSV:** `results/outputs/encoding_decisions.csv` and `04_decisions/encoding_decisions.csv`
+3. **Decisions CSV:** `results/outputs/encoding_decisions.csv`
 4. **Encoded Datasets:**
    - `results/outputs/student_burnout_encoded_original.csv`
    - `results/outputs/student_burnout_encoded_rounded.csv`
@@ -85,7 +85,9 @@ Both dataset versions were transformed using the exact same `BurnoutEncoder` pip
 
 ## 7. Handoff to Step 6 (Scaling - Nivetha)
 
-- The 17 resulting predictor columns consist of:
-  - **14 Numerical Features to Scale:** `['age', 'academic_year', 'study_hours_per_day', 'exam_pressure', 'academic_performance', 'stress_level', 'anxiety_score', 'depression_score', 'sleep_hours', 'physical_activity', 'social_support', 'screen_time', 'financial_stress', 'family_expectation']`.
-  - **3 Binary Indicator Features (Do NOT Scale):** `['gender_Female', 'gender_Male', 'gender_Other']`.
-- Scalers (StandardScaler / RobustScaler / MinMaxScaler) should be fitted solely on the 14 numerical features on the training set after train/test split.
+The 17 resulting predictor columns consist of:
+
+- **14 numerical features to scale:** `['age', 'academic_year', 'study_hours_per_day', 'exam_pressure', 'academic_performance', 'stress_level', 'anxiety_score', 'depression_score', 'sleep_hours', 'physical_activity', 'social_support', 'screen_time', 'financial_stress', 'family_expectation']`
+- **3 binary indicator features not scaled:** `['gender_Female', 'gender_Male', 'gender_Other']`
+
+The selected scaling method is `StandardScaler`. It is fitted only on the training data after the train/test split and then applied to the corresponding test data. The same preprocessing structure is applied to both the original-precision and rounded-precision branches.

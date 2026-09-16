@@ -9,12 +9,12 @@
 
 ## Method Summary
 
-Four categorical variables were analyzed against the target variable:
-- `gender`
-- `stress_group`
-- `support_group`
-- `age_group`
-- Target: `risk_level` (Low / Medium / High)
+Four categorical variables were analyzed:
+- gender
+- stress_group
+- support_group
+- age_group
+- Target: risk_level
 
 For each categorical variable:
 1. Computed value counts and percentage distribution.
@@ -60,7 +60,7 @@ No encoding of categorical variables and no SMOTE were applied at this stage, pe
 | `stress_group` | **Strong.** High-stress students: 42.1% Medium/High risk vs 10.8% for Low-stress students. |
 | `support_group` | **Strong (protective).** High-support students: 11.7% Medium/High risk vs 37.0% for Low-support students. |
 
-**Finding:** `stress_group` and `support_group` are the two categorical variables with a clear, meaningful relationship to `risk_level`, making them likely candidates to prioritize in feature selection. `gender` and `age_group` show little to no relationship and are weaker candidates.
+**Finding:** `stress_group` and `support_group` showed clearer relationships with `risk_level` than `gender` and `age_group`. However, the subsequent feature-selection stage found that `stress_group` and `support_group` are grouped/derived versions of numerical variables and therefore removed them to avoid redundancy while retaining the more informative numerical features.
 
 ---
 

@@ -96,7 +96,7 @@ Statistical outliers were visually identified via boxplots (see `numerical_boxpl
 No rounding applied (`round()`, `np.round()`, etc. not used). Original numerical precision preserved in the saved dataset.
 
 ### Encoding / Scaling / Balancing
-None performed. Deferred to `IT25101463_Encoding.ipynb`, `IT25101414_Scaling.ipynb`, `IT25100604_Class_Balancing.ipynb`, and `IT25100689_SMOTE_Class_Balancing.ipynb` respectively.
+None performed. Deferred to `IT25101463_Encoding.ipynb`, `IT25101414_Scaling.ipynb`, and `IT25100689_Class_Balancing.ipynb` respectively.
 
 ### Repository Path Correction
 The notebook previously referenced an outdated repository layout (`../../01_data/raw/...`, `../../01_data/processed/...`). These have been corrected to match the current repository structure:
