@@ -24,20 +24,30 @@ rounded-precision datasets to ensure a fair comparison.
 
 ## Scaling
 
-StandardScaler was fitted using the training data only and then used to
-transform both the training and testing data.
+Scaling is completed in the preceding preprocessing stage.
+
+For both the original-precision and rounded-precision branches, the data is
+split into training and testing sets using the same stratified 80/20 split.
+`StandardScaler` is fitted only on the corresponding training data and then
+used to transform the corresponding test data.
+
+This class-balancing notebook loads the already-scaled training and testing
+datasets and does not perform scaling again.
 
 ## SMOTE Application
 
-SMOTE was applied only to the training data.
+SMOTE was applied only to the already-scaled training data.
 
-The test data was not oversampled.
+The test data was not oversampled and remained completely untouched.
 
 The SMOTE configuration used:
 
-- random_state = 42
-- k_neighbors = 5
-- default sampling strategy to balance minority classes with the majority class
+- `random_state = 42`
+- `k_neighbors = 5`
+- default sampling strategy to balance the minority classes with the majority class
+
+The same configuration was applied independently to the original-precision and
+rounded-precision training branches.
 
 ## Original-Precision Dataset
 
@@ -50,11 +60,22 @@ and SMOTE procedure.
 
 ## Result
 
-SMOTE increased the representation of the minority classes in the training
-data so that all three `risk_level` classes had equal representation.
+Before SMOTE, the training set contained:
 
-The test set remained unchanged and therefore provides an unbiased dataset
-for later model evaluation.
+- Low: 1,223
+- Medium: 358
+- High: 19
+
+SMOTE generated synthetic observations for the minority classes so that the
+training data contained:
+
+- Low: 1,223
+- Medium: 1,223
+- High: 1,223
+
+The resulting balanced training set therefore contains 3,669 observations.
+
+The test set remains at 400 observations and is not modified by SMOTE.
 
 ## Leakage Prevention
 

@@ -94,8 +94,7 @@ automatically retained because they duplicate continuous variables.
   is retained as the broader measure and `internet_usage` is removed.
 - `dropout_risk` is an outcome-like risk score and is strongly associated with
   both targets. Its creation time and formula are not documented, so it is
-  excluded conservatively as possible proxy leakage. This choice should be
-  confirmed with the group or an official data dictionary.
+  excluded conservatively as possible proxy leakage. 
 
 ## Final Decisions
 
@@ -106,7 +105,7 @@ The following features are removed from both predictor sets:
 - `support_group`
 - `mental_health_index`
 - `internet_usage`
-- `dropout_risk` (pending group confirmation about when and how it is calculated)
+- `dropout_risk` 
 
 For regression, `burnout_score` is the target and `risk_level` is removed. For
 classification, `risk_level` is the target and `burnout_score` is removed.
@@ -117,7 +116,7 @@ non-linear information in later models.
 
 ## Handoff to Later Stages
 
-The agreed decisions will be recorded in `04_decisions/feature_decisions.csv` with
+The agreed decisions are recorded in `results/outputs/feature_decisions.csv`, with
 separate regression and classification decisions. The exact same predictor set
 must be applied to the original and rounded versions. Encoding, scaling,
 train/test splitting and SMOTE must be fitted or applied only in their assigned

@@ -1,421 +1,617 @@
-# Project Workflow
+# Student Burnout Analysis -- Project Workflow
 
-## Step 1 – Dharshan
+## 1. Project Overview
 
-### Data Cleaning and Initial EDA
+This project prepares the Student Burnout Dataset for subsequent
+machine-learning development. The workflow combines the six group
+members' preprocessing contributions into one reproducible preprocessing
+process.
 
-**Input:**
+The assignment requires each member to demonstrate a preprocessing
+technique, justify its use, show its implementation/output, and present
+at least one relevant EDA visualization. The group must also demonstrate
+an integrated preprocessing pipeline. fileciteturn31file0L21-L40
 
-`data/raw/student_burnout_sample_2000.csv`
+------------------------------------------------------------------------
 
-**Tasks:**
+## 2. Dataset
 
-- Inspect and validate the raw dataset.
-- Check dataset shape and data types.
-- Check for missing values.
-- Check for duplicate rows.
-- Check categorical value consistency.
-- Check numerical values for invalid, negative, or infinite values.
-- Analyze the target variable `risk_level`.
-- Document the existing class imbalance.
-- Generate initial EDA visualizations.
-- Generate numerical distribution plots.
-- Generate numerical boxplots for potential outlier identification.
-- Generate categorical distribution plots.
-- Generate a numerical correlation heatmap.
-- Document all cleaning decisions.
+**Dataset:** Student Burnout Dataset
 
-**Important:**
+**Raw file:** `data/raw/student_burnout_sample_2000.csv`
 
-Dharshan must NOT:
+**Size:** - 2,000 observations - 23 variables
 
-- Remove statistical outliers.
-- Encode categorical variables.
-- Scale numerical variables.
-- Apply SMOTE.
-- Perform feature selection.
-- Round numerical values.
+The raw dataset is preserved and is not overwritten by preprocessing.
 
-**Input/Output:**
+------------------------------------------------------------------------
 
-Input:
+# 3. Individual Preprocessing Contributions
 
-`data/raw/student_burnout_sample_2000.csv`
+## Step 1 -- IT25100604
 
-Outputs:
+### Data Cleaning and Initial Validation
 
-`notebooks/IT25100689_Data_Cleaning.ipynb`
+**Notebook:** `notebooks/IT25100604_Data_Cleaning.ipynb`
 
-`results/outputs/student_burnout_clean.csv`
+**Input:** `data/raw/student_burnout_sample_2000.csv`
 
-`results/eda_visualizations/`
+### Tasks
 
-`data_cleaning_decisions.md`
+-   Inspect dataset shape and data types.
+-   Check missing values.
+-   Check duplicate observations.
+-   Check categorical-value consistency.
+-   Check numerical values for invalid, negative, or infinite values.
+-   Check for clearly impossible numerical values.
+-   Inspect the initial `risk_level` distribution.
+-   Document cleaning decisions.
 
----
+### Decisions
 
-## Step 2 – Rithika
+-   No missing-value imputation was required.
+-   No duplicate rows were removed.
+-   No categorical inconsistencies were identified.
+-   No negative or infinite numerical values were identified.
+-   Statistical outliers were not removed during initial cleaning.
+-   Encoding, scaling, and SMOTE were not performed during cleaning.
+-   Original numerical precision was preserved.
 
-### Numerical EDA and Outlier Analysis
+These decisions are consistent with the documented cleaning analysis.
+fileciteturn31file1L68-L110
 
-**Input:**
+**Output:** `results/outputs/student_burnout_clean.csv`
 
-`results/outputs/student_burnout_clean.csv`
+**Decision log:** `results/logs/data_cleaning_decisions.md`
 
-**Tasks:**
+------------------------------------------------------------------------
 
-- Perform detailed numerical EDA.
-- Analyze numerical feature distributions.
-- Generate appropriate numerical visualizations.
-- Investigate potential statistical outliers.
-- Use appropriate statistical methods such as IQR where applicable.
-- Document potential outliers.
-- Determine and document recommended outlier treatment.
-- Provide findings to the feature-selection/final preprocessing stages.
+## Step 2 -- IT25100885
 
-**Important:**
+### Outlier Analysis and Treatment
 
-Rithika should not independently perform:
+**Notebook:** `notebooks/IT25100885_Outlier_Removal.ipynb`
 
-- Encoding.
-- Scaling.
-- SMOTE.
-- Final feature selection.
+**Inputs:** - `results/outputs/student_burnout_clean.csv` -
+`results/outputs/student_burnout_clean_rounded.csv`
+
+### Tasks
+
+-   Investigate numerical distributions.
+-   Identify potential statistical outliers.
+-   Use the IQR method and the 1.5 × IQR rule.
+-   Produce boxplots and distribution visualizations.
+-   Evaluate whether flagged observations are plausible.
+-   Document the final outlier-treatment decision.
+-   Maintain original and rounded precision versions.
+
+### Decision
+
+Statistical outliers were investigated but observations were not removed
+solely because they were flagged by the IQR rule. The final datasets
+retain the observations.
+
+### Outputs
+
+-   `results/outputs/student_burnout_clean_rounded.csv`
+-   `results/outputs/student_burnout_outlier_treated_original.csv`
+-   `results/outputs/student_burnout_outlier_treated_rounded.csv`
+
+### Visualizations
+
+-   `results/eda_visualizations/boxplots_original.png`
+-   `results/eda_visualizations/boxplots_rounded.png`
+-   `results/eda_visualizations/distributions_original.png`
+-   `results/eda_visualizations/distributions_rounded.png`
+
+**Decision log:** `results/logs/outlier_treatment_decisions.md`
+
+------------------------------------------------------------------------
+
+## Step 3 -- IT25101235
+
+### Feature Engineering and Feature Selection
+
+**Notebook:** `notebooks/IT25101235_Feature_Engineering.ipynb`
+
+### Purpose
+
+Investigate feature relationships, redundancy, derived variables, and
+potential target leakage before model development.
+
+### Features excluded from the classification predictor set
+
+-   `burnout_score` --- directly determines `risk_level` and would cause
+    target leakage.
+-   `mental_health_index` --- redundant composite measure.
+-   `internet_usage` --- highly correlated/redundant with `screen_time`.
+-   `dropout_risk` --- treated conservatively as an outcome/proxy
+    variable.
+-   `age_group` --- derived representation of `age`.
+-   `stress_group` --- derived representation of `stress_level`.
+-   `support_group` --- derived representation of `social_support`.
+
+### Retained raw classification predictors
+
+-   `age`
+-   `gender`
+-   `academic_year`
+-   `study_hours_per_day`
+-   `exam_pressure`
+-   `academic_performance`
+-   `stress_level`
+-   `anxiety_score`
+-   `depression_score`
+-   `sleep_hours`
+-   `physical_activity`
+-   `social_support`
+-   `screen_time`
+-   `financial_stress`
+-   `family_expectation`
+
+After one-hot encoding `gender`, the classification feature matrix
+contains 17 predictor columns.
+
+**Decision file:** `results/outputs/feature_decisions.csv`
+
+**Decision log:** `results/logs/feature_selection_findings.md`
+
+------------------------------------------------------------------------
+
+## Step 4 -- IT25101463
+
+### Categorical Encoding
+
+**Notebook:** `notebooks/IT25101463_Encoding.ipynb`
+
+### Encoding decisions
+
+#### Gender
+
+One-hot encoding is applied:
+
+-   `gender_Female`
+-   `gender_Male`
+-   `gender_Other`
+
+This avoids imposing an artificial ordering on the nominal gender
+categories.
+
+#### Academic year
+
+`academic_year` is retained as an ordinal integer because the
+academic-year values represent an ordered progression.
+
+#### Risk level
+
+For classification:
+
+-   Low → 0
+-   Medium → 1
+-   High → 2
+
+This is a target-label encoding and does not treat the categories as a
+continuous numerical scale.
+
+#### Burnout score
+
+`burnout_score` remains continuous when it is used as a regression
+target.
 
 **Outputs:**
 
-`notebooks/IT25100885_Outlier_Removal.ipynb`
+-   `results/outputs/student_burnout_encoded_original.csv`
+-   `results/outputs/student_burnout_encoded_rounded.csv`
 
-Numerical EDA visualizations:
+**Decision file:** `results/outputs/encoding_decisions.csv`
 
-`results/eda_visualizations/`
+------------------------------------------------------------------------
 
-Outlier analysis/findings for the group.
+## Step 5 -- IT25101414
 
----
+### Feature Scaling
 
-## Step 3 – Nivetha
+**Notebook:** `notebooks/IT25101414_Scaling.ipynb`
 
-### Categorical EDA and Target Analysis
+### Method
 
-**Input:**
+`StandardScaler` is used for the 14 continuous/numerical predictor
+columns:
 
-`results/outputs/student_burnout_clean.csv`
+-   `age`
+-   `academic_year`
+-   `study_hours_per_day`
+-   `exam_pressure`
+-   `academic_performance`
+-   `stress_level`
+-   `anxiety_score`
+-   `depression_score`
+-   `sleep_hours`
+-   `physical_activity`
+-   `social_support`
+-   `screen_time`
+-   `financial_stress`
+-   `family_expectation`
 
-**Tasks:**
+The one-hot gender columns are not scaled as continuous measurements.
 
-- Analyze categorical variables.
-- Analyze the target variable `risk_level`.
-- Generate categorical distribution visualizations.
-- Analyze the distribution of the target classes.
-- Document the class imbalance.
-- Investigate relationships between important categorical variables and `risk_level`.
-- Provide findings for feature selection and class balancing.
+### Exploratory scaling
 
-**Important:**
+Full-dataset scaling outputs are retained only as exploratory/reference
+outputs:
 
-Do not encode the categorical variables at this stage.
+-   `student_burnout_full_data_scaled_original.csv`
+-   `student_burnout_full_data_scaled_rounded.csv`
 
-Do not apply SMOTE at this stage.
+These are not the final modelling inputs because the final scaler is
+fitted after the train/test split.
 
-**Outputs:**
+### Leakage-safe scaling
 
-`notebooks/03_categorical_EDA/`
+For each precision branch:
 
-Categorical and target visualizations:
+1.  Create the common stratified train/test split.
+2.  Fit `StandardScaler` only on the training data.
+3.  Transform the training data.
+4.  Transform the corresponding test data using the fitted scaler.
+5.  Save the resulting train/test features and labels.
 
-`results/eda_visualizations/`
+### Leakage-safe outputs
 
-Categorical EDA and target-analysis findings.
+Original precision: - `X_train_scaled_original.csv` -
+`X_test_scaled_original.csv` - `y_train_original.csv` -
+`y_test_original.csv`
 
----
+Rounded precision: - `X_train_scaled_rounded.csv` -
+`X_test_scaled_rounded.csv` - `y_train_rounded.csv` -
+`y_test_rounded.csv`
 
-## Step 4 – Aakil
+------------------------------------------------------------------------
 
-### Relationships, Correlation and Feature Selection
-
-**Input:**
-
-`results/outputs/student_burnout_clean.csv`
-
-Rithika's numerical EDA and outlier findings.
-
-Nivetha's categorical EDA and target findings.
-
-**Tasks:**
-
-- Investigate relationships between features.
-- Analyze numerical correlations.
-- Investigate relationships between categorical variables and the target.
-- Identify potentially redundant variables.
-- Specifically investigate:
-  - `age_group`
-  - `stress_group`
-  - `support_group`
-- Decide which features should be retained or removed.
-- Document the reasoning behind each feature-selection decision.
-
-**Important:**
-
-Do not independently perform the final encoding, scaling, or SMOTE.
-
-**Outputs:**
-
-`notebooks/IT25101235_Feature_Engineering.ipynb`
-
-`04_decisions/feature_decisions.csv`
-
-Feature-selection findings/documentation.
-
----
-
-## Step 5 – Anfas
-
-### Encoding
-
-**Input:**
-
-`results/outputs/student_burnout_clean.csv`
-
-`04_decisions/feature_decisions.csv`
-
-Aakil's feature-selection findings.
-
-**Tasks:**
-
-- Apply the agreed feature-selection decisions.
-- Identify categorical variables that require encoding.
-- Select appropriate encoding methods.
-- Encode the predictor variables according to the agreed approach.
-- Prepare the target variable according to the agreed modelling strategy.
-- Document all encoding decisions.
-- Ensure the encoding process does not cause data leakage.
-- Create a reusable encoding pipeline.
-
-**Outputs:**
-
-`notebooks/IT25101463_Encoding.ipynb`
-
-`04_decisions/encoding_decisions.csv`
-
-Encoding pipeline.
-
----
-
-## Step 6 – Nivetha
-
-### Scaling
-
-**Input:**
-
-The feature-selected and encoded dataset.
-
-Anfas's encoding pipeline.
-
-**Tasks:**
-
-- Identify numerical features that require scaling.
-- Evaluate appropriate scaling methods.
-- Select the agreed scaling method.
-- Prepare the scaling pipeline.
-- Ensure the scaler is fitted using training data only.
-- Document the scaling decision.
-
-**Important:**
-
-Do not apply SMOTE at this stage.
-
-**Outputs:**
-
-Scaling notebook/work.
-
-Scaling decision/documentation.
-
-Reusable scaling component for the final preprocessing pipeline.
-
----
-
-## Step 7 – Jeniviya
+## Step 6 -- IT25100689
 
 ### Class Balancing Using SMOTE
 
-**Input:**
+**Notebook:** `notebooks/IT25100689_Class_Balancing.ipynb`
 
-Final training data after the required feature selection, encoding and scaling.
-
-Target variable:
+### Target
 
 `risk_level`
 
-**Tasks:**
+Original class distribution:
 
-- Analyze the class distribution of the training data.
-- Apply SMOTE to the training data only.
-- Do NOT apply SMOTE to the test set.
-- Compare class distributions before and after SMOTE.
-- Generate class-distribution visualizations.
-- Verify that the test set remains untouched.
-- Document the SMOTE configuration and decisions.
-- Prepare the balanced training data/preprocessing component for the final pipeline.
+  Class      Count
+  -------- -------
+  Low        1,529
+  Medium       447
+  High          24
 
-**Outputs:**
+### Procedure
 
-`notebooks/IT25100689_SMOTE_Class_Balancing.ipynb`
+The class-balancing notebook loads the already-scaled train/test
+datasets.
 
-SMOTE/class-distribution visualizations:
+SMOTE is applied **only to the training data**.
+
+Settings:
+
+-   `random_state=42`
+-   `k_neighbors=5`
+
+### Training distribution
+
+Before SMOTE:
+
+  Class         Training count
+  ----------- ----------------
+  Low                    1,223
+  Medium                   358
+  High                      19
+  **Total**          **1,600**
+
+After SMOTE:
+
+  Class         Training count
+  ----------- ----------------
+  Low                    1,223
+  Medium                 1,223
+  High                   1,223
+  **Total**          **3,669**
+
+The test set remains at 400 observations and is not modified by SMOTE.
+
+### Outputs
+
+Original precision: - `X_train_smote_original.csv` -
+`y_train_smote_original.csv`
+
+Rounded precision: - `X_train_smote_rounded.csv` -
+`y_train_smote_rounded.csv`
+
+**Visualization:**
+`results/eda_visualizations/smote_class_distribution.png`
+
+**Decision log:** `results/logs/smote_decisions.md`
+
+------------------------------------------------------------------------
+
+# 4. Integrated Group Pipeline
+
+**Notebook:** `notebooks/group_pipeline.ipynb`
+
+The integrated pipeline combines the individual preprocessing decisions.
+
+### Final classification workflow
+
+``` text
+Raw Dataset
+    ↓
+Data Cleaning / Validation
+    ↓
+Outlier Analysis and Treatment
+    ↓
+Original + Rounded Versions
+    ↓
+Feature Selection
+    ↓
+Categorical Encoding
+    ↓
+80/20 Stratified Train/Test Split
+    ↓
+StandardScaler
+    ↓
+SMOTE on Training Data Only
+    ↓
+Final Classification Data
+    ↓
+Machine-Learning Modelling
+```
+
+### Train/test split
+
+-   Training proportion: 80%
+-   Testing proportion: 20%
+-   `random_state=42`
+-   Stratified using `risk_level`
+
+Expected split:
+
+-   1,600 training observations before SMOTE
+-   400 testing observations
+
+The same train/test membership is used for the original and rounded
+branches so that their later comparison is based on the same
+observations.
+
+------------------------------------------------------------------------
+
+# 5. Original and Rounded Branches
+
+Two precision conditions are maintained.
+
+### Original precision
+
+The original numerical precision is retained.
+
+Final classification preparation:
+
+``` text
+X_train_scaled_original
+        ↓
+X_train_smote_original
+
+X_test_scaled_original
+        ↓
+untouched test data
+```
+
+### Rounded precision
+
+The agreed rounding rules are applied before the final classification
+preprocessing.
+
+Final classification preparation:
+
+``` text
+X_train_scaled_rounded
+        ↓
+X_train_smote_rounded
+
+X_test_scaled_rounded
+        ↓
+untouched test data
+```
+
+The two branches use the same train/test indices.
+
+------------------------------------------------------------------------
+
+# 6. Data Leakage Prevention
+
+The project follows these rules:
+
+-   The final scaler is fitted only on training data.
+-   The fitted scaler is then applied to the corresponding test data.
+-   SMOTE is applied only to training data.
+-   The test set is never oversampled.
+-   `burnout_score` is excluded from classification predictors because
+    it directly determines `risk_level`.
+-   The same train/test split is maintained across the original and
+    rounded branches.
+
+------------------------------------------------------------------------
+
+# 7. Final Output Files
+
+The main preprocessing outputs are stored in `results/outputs/`.
+
+### Cleaning and feature decisions
+
+-   `student_burnout_clean.csv`
+-   `student_burnout_clean_rounded.csv`
+-   `student_burnout_outlier_treated_original.csv`
+-   `student_burnout_outlier_treated_rounded.csv`
+-   `student_burnout_encoded_original.csv`
+-   `student_burnout_encoded_rounded.csv`
+-   `feature_decisions.csv`
+-   `encoding_decisions.csv`
+
+### Exploratory full-dataset scaling
+
+-   `student_burnout_full_data_scaled_original.csv`
+-   `student_burnout_full_data_scaled_rounded.csv`
+
+### Leakage-safe scaled data
+
+-   `X_train_scaled_original.csv`
+-   `X_test_scaled_original.csv`
+-   `y_train_original.csv`
+-   `y_test_original.csv`
+-   `X_train_scaled_rounded.csv`
+-   `X_test_scaled_rounded.csv`
+-   `y_train_rounded.csv`
+-   `y_test_rounded.csv`
+
+### SMOTE-balanced training data
+
+-   `X_train_smote_original.csv`
+-   `y_train_smote_original.csv`
+-   `X_train_smote_rounded.csv`
+-   `y_train_smote_rounded.csv`
+
+------------------------------------------------------------------------
+
+# 8. EDA Outputs
+
+The repository stores EDA visualizations in:
 
 `results/eda_visualizations/`
 
-Balanced training data/preprocessing component.
+These include visualizations produced by the individual preprocessing
+notebooks, such as:
 
----
+-   Feature-type distribution
+-   Numerical distributions
+-   Numerical boxplots
+-   Categorical distributions
+-   Categorical variables versus `risk_level`
+-   Correlation analysis
+-   Feature-engineering relationship analysis
+-   Scaling before/after visualization
+-   SMOTE class-distribution visualization
+-   Encoding-related analysis
 
-## Step 8 – Final Preprocessing Pipeline
+Each group member should be able to explain at least one visualization
+associated with their preprocessing contribution.
 
-### Group Integration
+------------------------------------------------------------------------
 
-**Responsible:**
+# 9. Logs and Documentation
 
-Dharshan + relevant preprocessing members
+Preprocessing decisions are documented in:
 
-**Inputs:**
+`results/logs/`
 
-- Clean dataset
-- `04_decisions/feature_decisions.csv`
-- `04_decisions/encoding_decisions.csv`
-- Encoding pipeline
-- Scaling pipeline
-- SMOTE preprocessing component
+The logs include:
 
-**Tasks:**
+-   `data_cleaning_decisions.md`
+-   `outlier_treatment_decisions.md`
+-   `feature_selection_findings.md`
+-   `encoding_decisions.md`
+-   `smote_decisions.md`
+-   `categorical_eda_target_analysis.md`
 
-- Integrate all agreed preprocessing decisions.
-- Apply the agreed feature-selection decisions.
-- Apply encoding.
-- Perform the train/test split correctly.
-- Ensure preprocessing steps that learn from data are fitted using training data only.
-- Apply scaling correctly.
-- Apply SMOTE to training data only.
-- Keep the test set untouched by SMOTE.
-- Create the original-precision dataset.
-- Create the rounded numerical dataset.
-- Verify the final datasets.
+These documents record the reasoning and handoff between preprocessing
+stages.
 
-**Important:**
+------------------------------------------------------------------------
 
-The final preprocessing pipeline must be agreed upon by the group.
+# 10. Recommended Execution Order
 
-No member should independently change another member's preprocessing decisions.
+For the individual notebooks:
 
-**Main output:**
+1.  `IT25100604_Data_Cleaning.ipynb`
+2.  `IT25100885_Outlier_Removal.ipynb`
+3.  `IT25101235_Feature_Engineering.ipynb`
+4.  `IT25101463_Encoding.ipynb`
+5.  `IT25101414_Scaling.ipynb`
+6.  `IT25100689_Class_Balancing.ipynb`
 
-`notebooks/group_pipeline.ipynb`
+The integrated workflow is represented separately by:
 
----
+7.  `group_pipeline.ipynb`
 
-## Step 9 – Final Datasets
+The group pipeline is the source of truth for the final combined
+preprocessing workflow.
 
-### Original Precision vs Rounded Precision
+------------------------------------------------------------------------
 
-The project will compare two preprocessing/model-training conditions.
+# 11. Repository Structure
 
-### Version 1 – Original Precision
+The required assignment structure is:
 
-Numerical values retain their original precision.
-
-Outputs should include:
-
-`X_train_original.csv`
-
-`X_test_original.csv`
-
-### Version 2 – Rounded Precision
-
-The agreed numerical variables are rounded to the selected number of decimal places.
-
-Outputs should include:
-
-`X_train_rounded.csv`
-
-`X_test_rounded.csv`
-
-### Target Data
-
-The corresponding target datasets:
-
-`y_train.csv`
-
-`y_test.csv`
-
-**Important:**
-
-The same train/test split must be used for a fair comparison between the original-precision and rounded versions.
-
----
-
-## Step 10 – Everyone
-
-### Model Training
-
-Each group member trains **2 models**.
-
-### Model 1 – Original Precision
-
-Use the final original-precision training and testing datasets.
-
-### Model 2 – Rounded Precision
-
-Use the final rounded training and testing datasets.
-
-**Important:**
-
-All members must:
-
-- Use the final preprocessing pipeline.
-- Use the agreed feature set.
-- Use the agreed encoding.
-- Use the agreed scaling.
-- Use the agreed SMOTE procedure.
-- Use the same train/test split.
-- Not independently modify preprocessing.
-- Document model parameters.
-- Record evaluation metrics.
-- Save model results for comparison.
-
----
-
-# Overall Project Pipeline
-
-Raw Dataset
-↓
-Data Cleaning + Initial EDA
-↓
-Clean Dataset
-↓
-Numerical EDA + Outlier Analysis
-↓
-Categorical EDA + Target Analysis
-↓
-Relationships + Correlation + Feature Selection
-↓
-Encoding
-↓
-Train/Test Split
-↓
-Scaling
-↓
-SMOTE on Training Data Only
-↓
-Final Preprocessing Pipeline
-↓
-Two Dataset Versions
+``` text
+Student_burnout_analysis/
 │
-├── Original Numerical Precision
+├── README.md
+├── PROJECT_WORKFLOW.md
 │
-└── Rounded Numerical Precision
-↓
-Model Training
-↓
-Model Evaluation
-↓
-Original vs Rounded Model Comparison
+├── data/
+│   ├── raw/
+│   │   └── student_burnout_sample_2000.csv
+│   └── external/
+│
+├── notebooks/
+│   ├── IT25100604_Data_Cleaning.ipynb
+│   ├── IT25100689_Class_Balancing.ipynb
+│   ├── IT25100885_Outlier_Removal.ipynb
+│   ├── IT25101235_Feature_Engineering.ipynb
+│   ├── IT25101414_Scaling.ipynb
+│   ├── IT25101463_Encoding.ipynb
+│   └── group_pipeline.ipynb
+│
+└── results/
+    ├── eda_visualizations/
+    ├── logs/
+    └── outputs/
+```
+
+The assignment specification explicitly requires the README, one
+preprocessing notebook per member, the integrated
+`group_pipeline.ipynb`, EDA visualizations, optional logs, and final
+processed outputs. fileciteturn31file0L47-L58
+
+------------------------------------------------------------------------
+
+# 12. Handoff to Machine Learning
+
+After preprocessing:
+
+### Classification training data
+
+Use:
+
+-   `X_train_smote_original.csv`
+-   `y_train_smote_original.csv`
+
+or:
+
+-   `X_train_smote_rounded.csv`
+-   `y_train_smote_rounded.csv`
+
+### Classification test data
+
+Use:
+
+-   `X_test_scaled_original.csv`
+-   `y_test_original.csv`
+
+or:
+
+-   `X_test_scaled_rounded.csv`
+-   `y_test_rounded.csv`
+
+The test data remains untouched by SMOTE.
+
+Model development, hyperparameter tuning, cross-validation, and final
+evaluation are handled in the subsequent machine-learning stage.
