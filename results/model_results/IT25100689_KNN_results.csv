@@ -1,0 +1,3 @@
+model,dataset_version,best_params,CV_Macro_F1,Train_Macro_F1,Validation_Macro_F1,F1_Gap,Accuracy,Precision_Macro,Recall_Macro,F1_Macro,F1_Weighted
+KNN,original,"{'knn__n_neighbors': 7, 'knn__p': 1, 'knn__weights': 'uniform'}",0.5637414834832829,1.0,0.5637414834832829,0.4362585165167171,0.7825,0.5429037995829652,0.6580328510929965,0.5699315114036838,0.8032150408936763
+KNN,rounded,"{'knn__n_neighbors': 7, 'knn__p': 1, 'knn__weights': 'uniform'}",0.5770038473806178,0.7968325801190494,0.5770038473806178,0.21982873273843162,0.79,0.5564102564102564,0.6559888374825585,0.5856430611355825,0.8064891814705455
