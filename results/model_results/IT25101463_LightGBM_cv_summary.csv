@@ -1,0 +1,3 @@
+version,best_params,CV_RMSE,CV_RMSE_std,CV_MAE,CV_R2
+original,"{'learning_rate': 0.03, 'max_depth': 8, 'n_estimators': 150, 'num_leaves': 15}",0.9217915688022332,0.03953685107997658,0.7172285820718578,0.6870629742687056
+rounded,"{'learning_rate': 0.03, 'max_depth': 8, 'n_estimators': 150, 'num_leaves': 15}",0.9444032511104451,0.05223931938955686,0.7308764069278711,0.6718944220220948
