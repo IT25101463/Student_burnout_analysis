@@ -1,0 +1,80 @@
+{
+  "target": "burnout_score",
+  "random_state": 42,
+  "selection": "Highest mean 5-fold CV R2",
+  "param_grid": {
+    "n_estimators": [
+      100,
+      200
+    ],
+    "max_depth": [
+      null,
+      10
+    ],
+    "min_samples_leaf": [
+      1,
+      4
+    ]
+  },
+  "sklearn_version": "1.9.1",
+  "pandas_version": "3.0.5",
+  "numpy_version": "2.5.3",
+  "joblib_version": "1.6.0",
+  "input_note": "Apply the original group preprocessing and correct version's scaler before inference. Model expects the saved scaled feature format.",
+  "versions": {
+    "original": {
+      "feature_columns": [
+        "age",
+        "academic_year",
+        "study_hours_per_day",
+        "exam_pressure",
+        "academic_performance",
+        "stress_level",
+        "anxiety_score",
+        "depression_score",
+        "sleep_hours",
+        "physical_activity",
+        "social_support",
+        "screen_time",
+        "financial_stress",
+        "family_expectation",
+        "gender_Female",
+        "gender_Male",
+        "gender_Other"
+      ],
+      "best_parameters": {
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "n_estimators": 200
+      },
+      "best_CV_R2": 0.6865573194545953
+    },
+    "rounded": {
+      "feature_columns": [
+        "age",
+        "academic_year",
+        "study_hours_per_day",
+        "exam_pressure",
+        "academic_performance",
+        "stress_level",
+        "anxiety_score",
+        "depression_score",
+        "sleep_hours",
+        "physical_activity",
+        "social_support",
+        "screen_time",
+        "financial_stress",
+        "family_expectation",
+        "gender_Female",
+        "gender_Male",
+        "gender_Other"
+      ],
+      "best_parameters": {
+        "max_depth": 10,
+        "min_samples_leaf": 4,
+        "n_estimators": 100
+      },
+      "best_CV_R2": 0.664487500967266
+    }
+  }
+}
