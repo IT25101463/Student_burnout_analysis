@@ -1,0 +1,2 @@
+model,cv_macro_f1_realistic,train_macro_f1_realistic,train_cv_gap_realistic,test_macro_f1_realistic,test_accuracy_realistic,test_balanced_accuracy_realistic
+Dummy (most frequent),0.28881775769367557,0.2888180244935686,2.6679989301170437e-07,0.28895184135977336,0.765,0.3333333333333333

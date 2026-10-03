@@ -1,0 +1,170 @@
+{
+  "input": "D:\\SLIIT\\Year 02\\Semester 01\\AIML\\Project\\Student_burnout_analysis\\New_Work\\report\\Student_Burnout_Analysis_Thesis.docx",
+  "fonts_by_char_count": {
+    "Times New Roman": 49560
+  },
+  "direct_run_formatting_runs": 1023,
+  "direct_paragraph_formatting_paragraphs": 931,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 5,
+      "text": "IT2011 Artificial Intelligence and Machine Learning",
+      "style": "Normal"
+    },
+    {
+      "para_index": 6,
+      "text": "2026 Year 2 Semester 1",
+      "style": "Normal"
+    },
+    {
+      "para_index": 7,
+      "text": "Group ID 2026-Y2-S1-MTR-02",
+      "style": "Normal"
+    },
+    {
+      "para_index": 14,
+      "text": "Declaration",
+      "style": "Title"
+    },
+    {
+      "para_index": 20,
+      "text": "Acknowledgements",
+      "style": "Title"
+    },
+    {
+      "para_index": 24,
+      "text": "Abstract",
+      "style": "Title"
+    },
+    {
+      "para_index": 30,
+      "text": "Table of Contents",
+      "style": "Title"
+    },
+    {
+      "para_index": 31,
+      "text": "Chapter 1  Introduction and Problem Statement\t1",
+      "style": "Normal"
+    },
+    {
+      "para_index": 32,
+      "text": "Chapter 2  Literature Review\t3",
+      "style": "Normal"
+    },
+    {
+      "para_index": 33,
+      "text": "Chapter 3  Dataset Description\t5",
+      "style": "Normal"
+    },
+    {
+      "para_index": 34,
+      "text": "Chapter 4  Preprocessing and Exploratory Data Analysis\t8",
+      "style": "Normal"
+    },
+    {
+      "para_index": 35,
+      "text": "Chapter 5  Model Design and Implementation\t12",
+      "style": "Normal"
+    },
+    {
+      "para_index": 36,
+      "text": "Chapter 6  Evaluation and Comparison\t14",
+      "style": "Normal"
+    },
+    {
+      "para_index": 37,
+      "text": "Chapter 7  Ethical Considerations Bias Mitigation and AI Transparency\t17",
+      "style": "Normal"
+    },
+    {
+      "para_index": 38,
+      "text": "Chapter 8  Reflections Conclusions and Future Work\t19",
+      "style": "Normal"
+    },
+    {
+      "para_index": 39,
+      "text": "Chapter 9  References\t21",
+      "style": "Normal"
+    },
+    {
+      "para_index": 40,
+      "text": "Appendix A  Data Dictionary Summary\t22",
+      "style": "Normal"
+    },
+    {
+      "para_index": 41,
+      "text": "Appendix B  Experiment and Reproducibility Record\t23",
+      "style": "Normal"
+    },
+    {
+      "para_index": 42,
+      "text": "Appendix C  Complete Model Comparisons\t24",
+      "style": "Normal"
+    },
+    {
+      "para_index": 44,
+      "text": "List of Figures",
+      "style": "Title"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 1,
+        "text": "",
+        "style": "Normal"
+      },
+      {
+        "para_index": 2,
+        "text": "Undergraduate Project Thesis",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "text": "Student Burnout Analysis",
+        "style": "Title"
+      },
+      {
+        "para_index": 4,
+        "text": "Machine Learning Classification and Regression with Realistic Input Precision",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "text": "IT2011 Artificial Intelligence and Machine Learning",
+        "style": "Normal"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 2,
+        "run_text": "Undergraduate Project Thesis",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "run_text": "Student Burnout Analysis",
+        "style": "Title"
+      },
+      {
+        "para_index": 4,
+        "run_text": "Machine Learning Classification and Regression with Realistic Input Precision",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "run_text": "IT2011 Artificial Intelligence and Machine Learning",
+        "style": "Normal"
+      },
+      {
+        "para_index": 6,
+        "run_text": "2026 Year 2 Semester 1",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

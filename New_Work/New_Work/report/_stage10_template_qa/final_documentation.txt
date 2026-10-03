@@ -1,0 +1,66 @@
+
+===== PAGE 1 =====
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                             Faculty  of Computing                                
+                                                                                  
+                                                                                  
+                           Year  2 Semester   1 (2026)                            
+                                                                                  
+                                                                                  
+                IT2011 - Artificial Intelligence and Machine Learning             
+                                                                                  
+                         Final Evaluation - Documentation                         
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+          This stage involves submitting your final group report.                 
+          Group Report (Max 15 Pages)                                             
+                                                                                  
+          Include the following sections:                                         
+           1. Introduction and Problem Statement                                  
+                                                                                  
+           2. Dataset Description (assigned dataset)                              
+           3. Preprocessing & EDA                                                 
+           4. Model Design and Implementation                                     
+           5. Evaluation and Comparison                                           
+                                                                                  
+           6. Ethical Considerations and Bias Mitigation                          
+           7. AI Tool Usage Declaration and Transparency                          
+           8. Reflections and Lessons Learned                                     
+           9. References                                                          
+                                                                                  
+          Submit your report in PDF format before the viva session. Title of the PDF should be your group ID.
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                                  
+                                                                       1          
+                                                                                  

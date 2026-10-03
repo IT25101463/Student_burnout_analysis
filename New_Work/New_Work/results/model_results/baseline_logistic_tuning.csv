@@ -1,0 +1,13 @@
+precision_condition,params,mean_train_score,mean_test_score,std_test_score,rank_test_score
+full,"{'model__C': 10.0, 'model__class_weight': None}",0.7424231222079511,0.6573125186811779,0.07968063319695393,1
+full,"{'model__C': 10.0, 'model__class_weight': 'balanced'}",0.7549585353564308,0.6569787226225848,0.06344125615584342,2
+full,"{'model__C': 1.0, 'model__class_weight': 'balanced'}",0.735838663758837,0.6563355207470747,0.06711933944502912,3
+full,"{'model__C': 0.1, 'model__class_weight': 'balanced'}",0.7156250689575459,0.6404568822679064,0.05769602867898416,4
+full,"{'model__C': 1.0, 'model__class_weight': None}",0.7268659679212184,0.6164435054111006,0.08032151114557622,5
+full,"{'model__C': 0.1, 'model__class_weight': None}",0.5877178450138647,0.5583651830289384,0.05010621556356965,6
+realistic,"{'model__C': 10.0, 'model__class_weight': 'balanced'}",0.7443115581365153,0.6545394193455769,0.06523598541059543,1
+realistic,"{'model__C': 1.0, 'model__class_weight': 'balanced'}",0.7313319460485797,0.652854941127117,0.07362001800033774,2
+realistic,"{'model__C': 0.1, 'model__class_weight': 'balanced'}",0.7163113520355809,0.6520036136513008,0.06638355122081463,3
+realistic,"{'model__C': 10.0, 'model__class_weight': None}",0.7457566278736454,0.6440793412398141,0.0733838346098694,4
+realistic,"{'model__C': 1.0, 'model__class_weight': None}",0.7434608869000866,0.577446257295675,0.0619182852231604,5
+realistic,"{'model__C': 0.1, 'model__class_weight': None}",0.5821255605946302,0.5610621728203218,0.05810012677377387,6

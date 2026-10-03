@@ -1,0 +1,2 @@
+model,cv_rmse_realistic,train_rmse_realistic,rmse_gap_realistic,test_rmse_realistic,test_mae_realistic,test_r2_realistic
+Dummy (mean),1.6537456312574759,1.6533108271420374,0.00043480411543850295,1.6187262937369136,1.364025865099001,-0.0004200030841221558

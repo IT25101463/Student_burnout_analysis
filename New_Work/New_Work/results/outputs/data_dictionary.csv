@@ -1,0 +1,24 @@
+column,description,role,dtype,missing,unique_values,observed_min,observed_max,proposed_real_world_precision
+age,Student age in years,candidate predictor,int64,0,13,17.0,29.0,integer
+gender,Self-reported gender category,candidate predictor,object,0,3,,,category
+academic_year,Current academic year from 1 to 4,candidate predictor,int64,0,4,1.0,4.0,integer
+study_hours_per_day,Daily study time in hours,candidate predictor,float64,0,1986,0.0,11.020377328113533,0.5 hour
+exam_pressure,Exam-pressure rating,candidate predictor,float64,0,1987,1.0,10.0,integer rating
+academic_performance,Academic performance score out of 100,candidate predictor,float64,0,2000,51.15284149419776,89.32415895107111,0.1 point
+stress_level,Stress rating,candidate predictor,float64,0,1989,0.0,9.776181355026388,integer rating
+anxiety_score,Anxiety rating,candidate predictor,float64,0,1948,0.0,7.732529312877217,integer rating
+depression_score,Depression rating,candidate predictor,float64,0,1466,0.0,6.745496856202739,integer rating
+sleep_hours,Daily sleep hours,candidate predictor,float64,0,1962,3.0,10.0,0.5 hour
+physical_activity,Daily physical-activity hours,candidate predictor,float64,0,1945,0.0,7.0,0.5 hour
+social_support,Social-support rating,candidate predictor,float64,0,1969,0.0,10.0,integer rating
+screen_time,Daily screen time in hours,candidate predictor,float64,0,1966,1.0,11.410409265599707,0.5 hour
+internet_usage,Daily internet use in hours,candidate predictor,float64,0,1931,1.0,12.075745569066422,0.5 hour
+financial_stress,Financial-stress rating,candidate predictor,float64,0,1977,0.0,10.0,integer rating
+family_expectation,Family-expectation rating,candidate predictor,float64,0,1950,0.0,10.0,integer rating
+burnout_score,Continuous regression target,regression target,float64,0,1532,0.0,8.78432488253165,target - do not round for user input
+mental_health_index,Composite mental-health measure,composite,float64,0,1994,2.322454397116611,10.0,derived - exclude
+risk_level,Classification target derived from burnout_score,classification target,object,0,3,,,target label
+dropout_risk,Outcome/proxy-like dropout-risk measure,proxy/outcome,float64,0,1476,0.0,6.927563391400405,proxy/outcome - exclude
+stress_group,Grouped stress category with overlap across stress_level values,overlapping grouped measure,object,0,3,,,derived - exclude
+support_group,Group derived from social_support,derived,object,0,3,,,derived - exclude
+age_group,Group derived from age,derived,object,0,3,,,derived - exclude

@@ -1,0 +1,104 @@
+PARAGRAPHS 136 TABLES 1 SECTIONS 9
+P 1 style= Normal align= CENTER (1) before= None after= None line= None text= '  ' runs= [{'t': '  ', 'font': 'Times New Roman', 'size': 14.0, 'b': None, 'i': None, 'u': None}, {'t': '', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 2 style= Normal align= CENTER (1) before= None after= None line= None text= 'Requirement Gathering Report for:' runs= [{'t': 'Requirement Gathering Report for:', 'font': 'Times New Roman', 'size': 14.0, 'b': None, 'i': None, 'u': None}]
+P 4 style= Normal align= CENTER (1) before= None after= None line= None text= 'Web-Based Identity Issuing Service' runs= [{'t': 'Web', 'font': 'Times New Roman', 'size': 16.0, 'b': None, 'i': True, 'u': None}, {'t': '-', 'font': 'Times New Roman', 'size': 16.0, 'b': None, 'i': True, 'u': None}, {'t': 'Based Identity Issuing Service', 'font': 'Times New Roman', 'size': 16.0, 'b': None, 'i': True, 'u': None}]
+P 6 style= Heading 1 align= CENTER (1) before= None after= None line= None text= 'SE2030: Software Engineering � 2026 Year 2 Semester 1' runs= [{'t': 'SE2030: Software Engineering � 2026 Year', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 7 style= Heading 1 align= CENTER (1) before= None after= None line= None text= 'Lab Submission 01' runs= [{'t': 'Lab Submission 01', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 8 style= Normal align= CENTER (1) before= None after= None line= None text= 'Group ID: 2026-Y2-S1-MTR-02' runs= [{'t': 'Group ID:', 'font': 'Times New Roman', 'size': 14.0, 'b': True, 'i': None, 'u': None}, {'t': ' ', 'font': 'Times New Roman', 'size': None, 'b': True, 'i': None, 'u': None}, {'t': '2026-Y2-S1-MTR-02', 'font': 'Times New Roman', 'size': 14.0, 'b': True, 'i': None, 'u': None}]
+P 9 style= Normal align= CENTER (1) before= None after= None line= None text= ' ' runs= [{'t': ' ', 'font': 'Times New Roman', 'size': None, 'b': True, 'i': None, 'u': None}]
+P 10 style= Normal align= CENTER (1) before= None after= None line= None text= ' ' runs= [{'t': ' ', 'font': 'Times New Roman', 'size': 10.0, 'b': True, 'i': None, 'u': None}]
+P 11 style= Normal align= CENTER (1) before= 8.65 after= 0.05 line= None text= ' ' runs= [{'t': ' ', 'font': 'Times New Roman', 'size': 10.0, 'b': True, 'i': None, 'u': None}]
+P 13 style= Normal align= CENTER (1) before= None after= None line= None text= ' ' runs= [{'t': ' ', 'font': 'Times New Roman', 'size': 14.0, 'b': True, 'i': None, 'u': None}]
+P 14 style= Normal align= CENTER (1) before= None after= None line= None text= ' ' runs= [{'t': ' ', 'font': 'Times New Roman', 'size': 14.0, 'b': None, 'i': None, 'u': None}]
+P 15 style= Normal align= CENTER (1) before= None after= None line= None text= 'Faculty of Computing' runs= [{'t': 'Faculty of Computing', 'font': 'Times New Roman', 'size': 14.0, 'b': None, 'i': None, 'u': None}]
+P 16 style= Normal align= CENTER (1) before= None after= None line= None text= 'BSc (Hons) in Information Technology' runs= [{'t': 'BSc (Hons) in Information Technology', 'font': 'Times New Roman', 'size': 14.0, 'b': None, 'i': None, 'u': None}]
+P 17 style= Normal align= CENTER (1) before= None after= None line= None text= 'Sri Lanka Institute of Information Technology' runs= [{'t': 'Sri Lanka Institute of Information Techn', 'font': 'Times New Roman', 'size': 14.0, 'b': None, 'i': None, 'u': None}]
+P 18 style= Normal align= CENTER (1) before= None after= None line= None text= '24/07/2026' runs= [{'t': '2', 'font': 'Times New Roman', 'size': 14.0, 'b': None, 'i': None, 'u': None}, {'t': '4', 'font': 'Times New Roman', 'size': 14.0, 'b': None, 'i': None, 'u': None}, {'t': '/07/2026', 'font': 'Times New Roman', 'size': 14.0, 'b': None, 'i': None, 'u': None}]
+P 22 style= Heading 1 align= None before= None after= None line= None text= 'Summary of the requirement gathering process' runs= [{'t': 'Summary of the requirement gathering pro', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}]
+P 24 style= Normal align= JUSTIFY (3) before= None after= None line= None text= 'Requirement Gathering has been performed through conversations with the important stakeholders associated with the National Identity Card (NIC) and Passport iss' runs= [{'t': 'Requirement Gathering has been performed', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 25 style= Normal align= JUSTIFY (3) before= None after= None line= None text= 'Requirements have been gathered from five major stakeholders, Identity Services Director, NIC Application Officer, Passport Verification Officer, Citizen Servic' runs= [{'t': 'Requirements have been gathered from fiv', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 26 style= Normal align= JUSTIFY (3) before= None after= None line= None text= 'The Identity Services Director pointed out the need for effective monitoring, reporting, transparency and management in general of the identity issuance process' runs= [{'t': 'The Identity Services Director pointed o', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 27 style= Normal align= JUSTIFY (3) before= None after= None line= None text= 'After analyzing the collected requirements, five critical functional areas emerged: Citizen Application Management, Verification, Approval and Issuance Manageme' runs= [{'t': 'After analyzing the collected requiremen', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}, {'t': 'and', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}, {'t': ' Issuance Management, Biometric ', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}, {'t': 'and', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 28 style= Normal align= JUSTIFY (3) before= None after= None line= None text= 'In addition, the need gathering process uncovered certain limitations of the existing manual system such as excess of paperwork, difficulties in following the p' runs= [{'t': 'In addition, the need gathering process ', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 30 style= Normal align= None before= None after= None line= None text= 'Stakeholders/Users' runs= [{'t': 'Stakeholders', 'font': 'Times New Roman', 'size': 16.0, 'b': True, 'i': None, 'u': None}, {'t': '/Users', 'font': 'Times New Roman', 'size': 16.0, 'b': True, 'i': None, 'u': None}]
+P 31 style= List Paragraph align= JUSTIFY (3) before= 1.5 after= 1.5 line= None text= 'Citizen - ' runs= [{'t': 'Citizen', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}, {'t': ' - ', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}]
+P 32 style= List Paragraph align= JUSTIFY (3) before= 1.5 after= 1.5 line= None text= 'A citizen is the key user of the system who applies NICs and passports, uploads documents, books appointments, and tracks application progress.' runs= [{'t': 'A citizen is the ', 'font': None, 'size': None, 'b': None, 'i': True, 'u': None}, {'t': 'key', 'font': None, 'size': None, 'b': None, 'i': True, 'u': None}, {'t': ' user of the system who applies NICs and', 'font': None, 'size': None, 'b': None, 'i': True, 'u': None}]
+P 34 style= List Paragraph align= JUSTIFY (3) before= 1.5 after= 1.5 line= None text= 'NIC application Officer �' runs= [{'t': 'NIC application Officer', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}, {'t': ' ', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}, {'t': '�', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}]
+P 35 style= List Paragraph align= JUSTIFY (3) before= 1.5 after= 1.5 line= None text= 'The NIC Application Officer reviews NIC applications, verifies documents and applicant information, and authorizes or rejects NIC requests. Collects the biometr' runs= [{'t': 'The NIC Application Officer reviews NIC ', 'font': None, 'size': None, 'b': None, 'i': True, 'u': None}, {'t': 'uthorizes', 'font': None, 'size': None, 'b': None, 'i': True, 'u': None}, {'t': ' or rejects NIC requests', 'font': None, 'size': None, 'b': None, 'i': True, 'u': None}, {'t': '.', 'font': None, 'size': None, 'b': None, 'i': True, 'u': None}]
+P 37 style= List Paragraph align= JUSTIFY (3) before= 1.5 after= 1.5 line= None text= 'Passport Verification Officer �' runs= [{'t': 'Passport Verification Officer', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}, {'t': ' ', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}, {'t': '�', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}]
+P 38 style= List Paragraph align= JUSTIFY (3) before= 1.5 after= 1.5 line= None text= 'The Passport Verification Officer verifies passport applications, checks supporting documents, and processes approvals or rejections. Collects the biometric inf' runs= [{'t': 'The Passport Verification Officer verifi', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': True, 'u': None}, {'t': ' ', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': True, 'u': None}, {'t': 'Collects the biometric information and u', 'font': None, 'size': None, 'b': None, 'i': True, 'u': None}]
+P 40 style= List Paragraph align= JUSTIFY (3) before= 1.5 after= 1.5 line= None text= 'Citizen Service Representative �' runs= [{'t': 'Citizen Service Representative', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}, {'t': ' ', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}, {'t': '�', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}]
+P 41 style= List Paragraph align= None before= None after= None line= 190500 text= 'The Citizen Service Representative assists citizens with inquiries, complaints, application-related issues, and appointment support.' runs= [{'t': 'The Citizen Service Representative assis', 'font': None, 'size': None, 'b': None, 'i': True, 'u': None}]
+P 44 style= List Paragraph align= JUSTIFY (3) before= 1.5 after= 1.5 line= None text= 'Identity Service Director �' runs= [{'t': 'Identity Service Director', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}, {'t': ' ', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}, {'t': '�', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}]
+P 45 style= List Paragraph align= JUSTIFY (3) before= 1.5 after= 1.5 line= None text= 'The director oversees the entire identity issuing process, monitors performance, reviews reports, and manages special cases.' runs= [{'t': 'The director oversees the entire identit', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': True, 'u': None}]
+P 48 style= List Paragraph align= JUSTIFY (3) before= 1.5 after= 1.5 line= None text= 'System Administrator � ' runs= [{'t': 'System Administrator', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}, {'t': ' ', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}, {'t': '�', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}, {'t': ' ', 'font': 'Times New Roman', 'size': None, 'b': None, 'i': None, 'u': None}]
+P 49 style= List Paragraph align= None before= None after= None line= 190500 text= 'The System Administrator manages user accounts, roles, permissions, system settings, and overall system maintenance.' runs= [{'t': 'The System Administrator manages user ac', 'font': None, 'size': None, 'b': None, 'i': True, 'u': None}]
+P 54 style= Heading 2 align= JUSTIFY (3) before= 4.0 after= 1.5 line= None text= 'Major Functions' runs= [{'t': 'M', 'font': 'Times New Roman', 'size': 16.0, 'b': None, 'i': None, 'u': None}, {'t': 'ajor Functions', 'font': 'Times New Roman', 'size': 16.0, 'b': None, 'i': None, 'u': None}]
+P 56 style= Body align= None before= 1.5 after= 1.5 line= 1.5 text= 'Citizen Application Management' runs= [{'t': 'Citizen Application Management', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 57 style= Body align= None before= 1.5 after= 1.5 line= 1.5 text= 'Verification & Approval Management' runs= [{'t': 'Verification & Approval Management', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 58 style= Body align= None before= 1.5 after= 1.5 line= 1.5 text= 'Biometric & Appointment Management' runs= [{'t': 'Biometric & Appointment Management', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 59 style= Body align= None before= 1.5 after= 1.5 line= 1.5 text= 'Payment & Notification Management' runs= [{'t': 'Payment & Notification Management', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 60 style= Body align= None before= 1.5 after= 1.5 line= 1.5 text= 'Administration & System Monitoring' runs= [{'t': 'Administration & System Monitoring', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 62 style= Heading 3 align= None before= None after= None line= None text= 'Citizen Application Management' runs= [{'t': 'Citi', 'font': 'Times New Roman', 'size': 14.0, 'b': None, 'i': None, 'u': None}, {'t': 'zen Application Management', 'font': 'Times New Roman', 'size': 14.0, 'b': None, 'i': None, 'u': None}]
+P 63 style= Other_Heading align= None before= None after= None line= None text= 'Manages all citizen-related activities, including account creation, application submission, document uploads, and application tracking.' runs= [{'t': 'Manages all citizen-related activities, ', 'font': None, 'size': None, 'b': None, 'i': False, 'u': None}]
+P 64 style= Other_Heading align= None before= None after= None line= None text= 'Sub-Functions:' runs= [{'t': 'Sub-Functions', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}, {'t': ':', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 65 style= Other_Heading align= None before= None after= None line= 1.15 text= 'Profile Management ' runs= [{'t': 'Profile Management ', 'font': None, 'size': None, 'b': None, 'i': False, 'u': None}]
+P 66 style= Other_Heading align= None before= None after= None line= 1.15 text= 'New NIC Application ' runs= [{'t': 'New NIC Application ', 'font': None, 'size': None, 'b': None, 'i': False, 'u': None}]
+P 67 style= Other_Heading align= None before= None after= None line= 1.15 text= 'New Passport Application ' runs= [{'t': 'New Passport Application ', 'font': None, 'size': None, 'b': None, 'i': False, 'u': None}]
+P 68 style= Other_Heading align= None before= None after= None line= 1.15 text= 'NIC Renewal Request ' runs= [{'t': 'NIC Renewal Request ', 'font': None, 'size': None, 'b': None, 'i': False, 'u': None}]
+P 69 style= Other_Heading align= None before= None after= None line= 1.15 text= 'Passport Renewal Request ' runs= [{'t': 'Passport Renewal Request ', 'font': None, 'size': None, 'b': None, 'i': False, 'u': None}]
+P 70 style= Other_Heading align= None before= None after= None line= 1.15 text= 'Lost/Damaged Document Replacement Request ' runs= [{'t': 'Lost/Damaged Document Replacement Reques', 'font': None, 'size': None, 'b': None, 'i': False, 'u': None}]
+P 71 style= Other_Heading align= None before= None after= None line= 1.15 text= 'Document Upload ' runs= [{'t': 'Document Upload ', 'font': None, 'size': None, 'b': None, 'i': False, 'u': None}]
+P 72 style= Other_Heading align= None before= None after= None line= 1.15 text= 'Application Status Tracking ' runs= [{'t': 'Application Status Tracking ', 'font': None, 'size': None, 'b': None, 'i': False, 'u': None}]
+P 73 style= Other_Heading align= None before= None after= None line= 1.15 text= 'Application History Viewing' runs= [{'t': 'Application History Viewing', 'font': None, 'size': None, 'b': None, 'i': False, 'u': None}]
+P 75 style= Heading 3 align= None before= None after= None line= None text= 'Verification & Approval Management' runs= [{'t': 'Verification & Approval Management', 'font': 'Times New Roman', 'size': 14.0, 'b': None, 'i': None, 'u': None}]
+P 76 style= Other_Heading align= None before= None after= None line= None text= 'Handles application verification, decision-making, and the issuance process to ensure only valid applications are approved.' runs= [{'t': 'Handles application verification, decisi', 'font': None, 'size': None, 'b': None, 'i': False, 'u': None}]
+P 77 style= Other_Heading align= None before= None after= None line= None text= 'Sub-Functions:' runs= [{'t': 'Sub-Functions:', 'font': None, 'size': None, 'b': None, 'i': None, 'u': None}]
+P 78 style= Other_Heading align= None before= None after= None line= None text= 'Application Review ' runs= [{'t': 'Application Review ', 'font': None, 'size': None, 'b': None, 'i': False, 'u': None}]
+P 79 style= Other_Heading align= None before= None after= None line= None text= 'Document Verification ' runs= [{'t': 'Document Verification ', 'font': None, 'size': None, 'b': None, 'i': False, 'u': None}]
+TABLE 0 rows 6 cols 2 style Normal Table
+   ['Student ID', 'Student Name']
+   ['IT25100565', ' Weerakoon W M Y B']
+   ['IT25100604', ' Dharshan S']
+   ['IT25100689', ' Jeniviya G A']
+   ['IT25100885 ', 'Rithika R K ']
+   ['IT25101235', 'Marickar A A A ']
+SECTION 1 page 8.26875 11.69375 margins 1.0 1.0 1.0 1.0 header 0.5 footer 0.5
+ HEADER [''] tables 1
+ FOOTER ['', ''] tables 0
+SECTION 2 page 8.26875 11.69375 margins 1.0 1.0 1.0 1.0 header 0.5 footer 0.5
+ HEADER ['', 'Summary of the requirement gathering process\t\tMarickar A A A '] tables 0
+ FOOTER ['Web-based Identity Issuing Service\t', ''] tables 0
+SECTION 3 page 8.26875 11.69375 margins 1.0 1.0 1.0 1.0 header 0.5 footer 0.5
+ HEADER ['', '', 'Identified Users and their roles\t\tJeniviya G A & Rithika R K'] tables 0
+ FOOTER ['Web-based Identity Issuing Service\t', ''] tables 0
+SECTION 4 page 8.26875 11.69375 margins 1.0 1.0 1.0 1.0 header 0.5 footer 0.5
+ HEADER ['', '', 'System Functions \t                                                             Weerakoon W M Y B & Dharshan S '] tables 0
+ FOOTER ['Web-based Identity Issuing Service\t', ''] tables 0
+SECTION 5 page 8.26875 11.69375 margins 1.0 1.0 1.0 1.0 header 0.5 footer 0.5
+ HEADER ['', '', 'Appendix \t\tDharshan S'] tables 0
+ FOOTER ['Web-based Identity Issuing Service\t', ''] tables 0
+SECTION 6 page 8.26875 11.69375 margins 1.0 1.0 1.0 1.0 header 0.5 footer 0.5
+ HEADER ['', '', 'Appendix \t\tWeerakoon W M Y B'] tables 0
+ FOOTER ['Web-based Identity Issuing Service\t', ''] tables 0
+SECTION 7 page 8.26875 11.69375 margins 1.0 1.0 1.0 1.0 header 0.5 footer 0.5
+ HEADER ['', '', 'Appendix \t\tMarickar A A A'] tables 0
+ FOOTER ['Web-based Identity Issuing Service\t', ''] tables 0
+SECTION 8 page 8.26875 11.69375 margins 1.0 1.0 1.0 1.0 header 0.5 footer 0.5
+ HEADER ['', '', 'Appendix \t\tJeniviya G A'] tables 0
+ FOOTER ['Web-based Identity Issuing Service\t', ''] tables 0
+SECTION 9 page 8.26875 11.69375 margins 1.0 1.0 1.0 1.0 header 0.5 footer 0.5
+ HEADER ['', '', 'Appendix \t\tRithika R K'] tables 0
+ FOOTER ['Web-based Identity Issuing Service\t', ''] tables 0
+STYLES
+Normal font None size None bold None italic None before None after None line None
+Title font None size 28.0 bold None italic None before None after 4.0 line 1.0
+Heading 1 font None size 16.0 bold None italic None before None after None line None
+Heading 2 font None size 14.0 bold True italic None before 8.0 after 4.0 line None
+Heading 3 font None size 12.0 bold None italic None before None after None line None
+Body font Times New Roman size None bold None italic None before None after None line None
+Other_Heading font Times New Roman size None bold None italic True before None after None line None
+PART word/document.xml 102427
+PART word/styles.xml 45388
+PART word/settings.xml 26032
+MEDIA ['word/media/image4.jpeg', 'word/media/image5.jpeg', 'word/media/image6.jpeg', 'word/media/image1.png', 'word/media/image2.jpeg', 'word/media/image3.jpeg']

@@ -1,0 +1,3 @@
+precision_condition,best_cv_macro_f1,best_train_macro_f1,train_cv_gap,cv_accuracy,cv_macro_recall,cv_weighted_f1,smote_selected,best_parameters
+full,0.60574786151944,0.7890632888537937,0.1833154273343537,0.81125,0.657768190372175,0.825028074190082,True,"{'model__max_depth': 5, 'model__max_features': 'sqrt', 'model__min_samples_leaf': 2, 'model__n_estimators': 150, 'smote': SMOTE(random_state=42)}"
+realistic,0.6091440154837071,0.7883444758189363,0.17920046033522918,0.8324999999999999,0.6227748204902938,0.8410064980656292,True,"{'model__max_depth': 5, 'model__max_features': 'sqrt', 'model__min_samples_leaf': 5, 'model__n_estimators': 150, 'smote': SMOTE(random_state=42)}"

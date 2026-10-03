@@ -1,0 +1,3 @@
+task,recommended_model,member,primary_cv_metric,realistic_test_metric,overfitting_gap,reason
+classification,Extra Trees,IT25101463,0.6306037872875152,0.6232060295796549,0.1071752921007708,"Near-best realistic CV macro F1, best realistic test macro F1, and a comparatively small training-CV gap."
+regression,Gradient Boosting,IT25101235,0.914750076886939,0.9344388948054696,0.0849412364157871,"CV RMSE is effectively tied with the best result, realistic test RMSE is lowest, and the overfitting gap is small."

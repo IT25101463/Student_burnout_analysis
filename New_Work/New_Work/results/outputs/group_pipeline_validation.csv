@@ -1,0 +1,13 @@
+check,passed,observed
+raw rows,True,2000
+raw columns,True,23
+missing cells,True,0
+duplicate rows,True,0
+selected predictors,True,15
+train rows,True,1600
+test rows,True,400
+same train row IDs,True,checked
+same test row IDs,True,checked
+unchanged regression target,True,checked
+unchanged classification target,True,checked
+train/test disjoint,True,checked

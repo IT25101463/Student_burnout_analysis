@@ -1,0 +1,3 @@
+precision_condition,best_cv_macro_f1,best_train_macro_f1,train_cv_gap,cv_accuracy,cv_macro_recall,cv_weighted_f1,smote_selected,best_parameters
+full,0.5634073232068512,0.7477004757878143,0.18429315258096313,0.7637499999999999,0.6714038712280623,0.7847073043046755,True,"{'model__n_neighbors': 9, 'model__p': 1, 'model__weights': 'uniform', 'smote': SMOTE(random_state=42)}"
+realistic,0.5741596656790466,1.0,0.42584033432095336,0.775625,0.7087245094297243,0.7969702604557107,True,"{'model__n_neighbors': 21, 'model__p': 1, 'model__weights': 'distance', 'smote': SMOTE(random_state=42)}"

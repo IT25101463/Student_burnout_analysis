@@ -1,0 +1,3 @@
+precision_condition,best_cv_rmse,best_train_rmse,rmse_gap,cv_mae,cv_r2,train_r2,r2_gap,best_parameters
+full,0.9471567464088471,0.718721747739312,0.2284349986695351,0.7588907487058678,0.6708859384074882,0.8109908500512194,0.14010491164373118,"{'model__max_depth': 10, 'model__max_features': 'sqrt', 'model__min_samples_leaf': 2, 'model__n_estimators': 150}"
+realistic,0.9593360438365753,0.7274544118015834,0.2318816320349919,0.7674534455274873,0.6623469123813395,0.806384359629196,0.1440374472478565,"{'model__max_depth': 10, 'model__max_features': 'sqrt', 'model__min_samples_leaf': 2, 'model__n_estimators': 150}"
