@@ -1,0 +1,13 @@
+column,step,reason
+study_hours_per_day,0.5,Matches intended form input resolution
+exam_pressure,1.0,Matches intended form input resolution
+academic_performance,0.1,Matches intended form input resolution
+stress_level,1.0,Matches intended form input resolution
+anxiety_score,1.0,Matches intended form input resolution
+depression_score,1.0,Matches intended form input resolution
+sleep_hours,0.5,Matches intended form input resolution
+physical_activity,0.5,Matches intended form input resolution
+social_support,1.0,Matches intended form input resolution
+screen_time,0.5,Matches intended form input resolution
+financial_stress,1.0,Matches intended form input resolution
+family_expectation,1.0,Matches intended form input resolution
