@@ -1,0 +1,52 @@
+{
+  "raw_file": "data\\raw\\student_burnout_sample_2000.csv",
+  "raw_sha256": "f49f9d884af83411e2eca8ec7a8244ffced80c0a1e9dc808a214596d451c28e6",
+  "rows": 2000,
+  "raw_columns": 23,
+  "selected_predictors": [
+    "age",
+    "gender",
+    "academic_year",
+    "study_hours_per_day",
+    "exam_pressure",
+    "academic_performance",
+    "stress_level",
+    "anxiety_score",
+    "depression_score",
+    "sleep_hours",
+    "physical_activity",
+    "social_support",
+    "screen_time",
+    "financial_stress",
+    "family_expectation"
+  ],
+  "rounding_rules": {
+    "study_hours_per_day": 0.5,
+    "exam_pressure": 1.0,
+    "academic_performance": 0.1,
+    "stress_level": 1.0,
+    "anxiety_score": 1.0,
+    "depression_score": 1.0,
+    "sleep_hours": 0.5,
+    "physical_activity": 0.5,
+    "social_support": 1.0,
+    "screen_time": 0.5,
+    "financial_stress": 1.0,
+    "family_expectation": 1.0
+  },
+  "classification_target": "risk_level",
+  "regression_target": "burnout_score",
+  "split": {
+    "train": 1600,
+    "test": 400,
+    "random_state": 42,
+    "stratify": "risk_level"
+  },
+  "precision_experiments": {
+    "A": "full train -> full test (academic reference)",
+    "B": "realistic train -> realistic test (deployment candidate)",
+    "C": "full train -> realistic test (mismatch robustness)"
+  },
+  "model_cv_rule": "fit encoding, scaling, and optional SMOTE inside each CV training fold",
+  "status": "preprocessing complete; no predictive model trained"
+}

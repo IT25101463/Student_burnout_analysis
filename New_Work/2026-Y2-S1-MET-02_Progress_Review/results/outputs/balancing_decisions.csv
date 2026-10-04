@@ -1,0 +1,3 @@
+experiment,purpose,cv_rule
+No SMOTE,Shows natural class-imbalance behaviour,No sampler
+SMOTE,Tests whether minority recall improves,SMOTE inside each CV training fold

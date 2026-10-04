@@ -1,0 +1,16 @@
+feature,type,realistic_step
+age,numeric,already integer
+gender,categorical,category
+academic_year,numeric,already integer
+study_hours_per_day,numeric,0.5
+exam_pressure,numeric,1.0
+academic_performance,numeric,0.1
+stress_level,numeric,1.0
+anxiety_score,numeric,1.0
+depression_score,numeric,1.0
+sleep_hours,numeric,0.5
+physical_activity,numeric,0.5
+social_support,numeric,1.0
+screen_time,numeric,0.5
+financial_stress,numeric,1.0
+family_expectation,numeric,1.0
