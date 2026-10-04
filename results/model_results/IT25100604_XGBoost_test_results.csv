@@ -1,3 +1,0 @@
-Dataset version,train_accuracy,train_F1_macro,train_F1_weighted,test_accuracy,test_precision_weighted,test_recall_weighted,test_F1_weighted,test_precision_macro,test_recall_macro,test_F1_macro
-original,1.0,1.0,1.0,0.8675,0.879313725490196,0.8675,0.8708895939086295,0.7593233371780084,0.7003818755966806,0.7162038419428685
-rounded,1.0,1.0,1.0,0.86,0.8640603127262697,0.86,0.8615787049379425,0.6988414991552597,0.6785219456072067,0.6863572183220278
