@@ -1,0 +1,38 @@
+{
+  "classification_predictors": [
+    "age",
+    "gender",
+    "academic_year",
+    "study_hours_per_day",
+    "exam_pressure",
+    "academic_performance",
+    "stress_level",
+    "anxiety_score",
+    "depression_score",
+    "sleep_hours",
+    "physical_activity",
+    "social_support",
+    "screen_time",
+    "financial_stress",
+    "family_expectation"
+  ],
+  "classification_target": "risk_level",
+  "regression_predictors": [
+    "age",
+    "gender",
+    "academic_year",
+    "study_hours_per_day",
+    "exam_pressure",
+    "academic_performance",
+    "stress_level",
+    "anxiety_score",
+    "depression_score",
+    "sleep_hours",
+    "physical_activity",
+    "social_support",
+    "screen_time",
+    "financial_stress",
+    "family_expectation"
+  ],
+  "regression_target": "burnout_score"
+}

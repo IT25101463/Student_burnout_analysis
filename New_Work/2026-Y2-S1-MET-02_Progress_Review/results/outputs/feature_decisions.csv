@@ -1,0 +1,25 @@
+column,classification_predictor,regression_predictor,decision,reason
+row_id,False,False,exclude,Identifier; used only to preserve row membership.
+age,True,True,retain,"Direct, interpretable predictor."
+gender,True,True,retain,"Direct, interpretable predictor."
+academic_year,True,True,retain,"Direct, interpretable predictor."
+study_hours_per_day,True,True,retain,"Direct, interpretable predictor."
+exam_pressure,True,True,retain,"Direct, interpretable predictor."
+academic_performance,True,True,retain,"Direct, interpretable predictor."
+stress_level,True,True,retain,"Direct, interpretable predictor."
+anxiety_score,True,True,retain,"Direct, interpretable predictor."
+depression_score,True,True,retain,"Direct, interpretable predictor."
+sleep_hours,True,True,retain,"Direct, interpretable predictor."
+physical_activity,True,True,retain,"Direct, interpretable predictor."
+social_support,True,True,retain,"Direct, interpretable predictor."
+screen_time,True,True,retain,"Direct, interpretable predictor."
+internet_usage,False,False,exclude,Strongly redundant with screen_time; keep one easier user input.
+financial_stress,True,True,retain,"Direct, interpretable predictor."
+family_expectation,True,True,retain,"Direct, interpretable predictor."
+burnout_score,False,False,exclude,Regression target and direct source of classification target.
+mental_health_index,False,False,exclude,Composite measure strongly built from mental-health predictors.
+risk_level,False,False,exclude,Classification target; exactly derived from burnout_score.
+dropout_risk,False,False,exclude,Outcome/proxy-like variable; conservative exclusion.
+stress_group,False,False,exclude,Overlapping grouped stress representation; keep the more detailed continuous stress_level for parsimony.
+support_group,False,False,exclude,Derived from social_support and loses detail.
+age_group,False,False,exclude,Derived from age and has a misleading '<20' boundary label.

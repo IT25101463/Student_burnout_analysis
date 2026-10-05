@@ -1,0 +1,4 @@
+method,formula,fit_for_this_data
+StandardScaler,(x - mean) / std,Selected: features are mostly symmetric and no impossible outliers were removed or capped
+MinMaxScaler,(x - min) / (max - min),Rejected: plausible extreme values would compress the rest of the scale
+RobustScaler,(x - median) / IQR,"Not needed: skew is mild and outliers were reviewed, not removed"
