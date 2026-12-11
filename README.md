@@ -116,7 +116,8 @@ student-burnout-analysis/
 ├── app/
 │   ├── backend/                      FastAPI prediction API + the two deployed model files
 │   └── frontend/                     React (Vite) user interface
-├── docs/                             methodology, work plan, team details, module assignment brief
+├── docs/                             methodology, deployment guide, work plan, team details, assignment brief
+├── render.yaml                       Render configuration for the free API deployment
 ├── scripts/                          helper script for the extended comparison tables
 └── archive/                          Progress Review I submission and old build scripts
 ```
@@ -196,7 +197,9 @@ original ones used in the report.
 
 ### 2. Prediction app
 
-See [`app/README.md`](app/README.md). Short version:
+To put it online for free (Vercel + Render), follow [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+
+To run it locally, see [`app/README.md`](app/README.md). Short version:
 
 ```bash
 # terminal 1 — API on http://localhost:8000

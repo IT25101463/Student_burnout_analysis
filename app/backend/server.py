@@ -1,12 +1,14 @@
 """FastAPI bridge between the React UI and the trained scikit-learn pipelines."""
 
+from collections import defaultdict, deque
 from pathlib import Path
 from typing import Literal
 import os
+import time
 
 import joblib
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -103,14 +105,64 @@ def pipeline_steps(model) -> list[str]:
     return list(model.named_steps) if hasattr(model, "named_steps") else []
 
 
-app = FastAPI(title="Burnout Lens Prediction API", version="2.0.0")
+def allowed_origins() -> list[str]:
+    """Browser origins allowed to call the API.
+
+    Set ALLOWED_ORIGINS on the host as a comma-separated list, for example
+    "https://burnout-predictor.vercel.app,http://localhost:5173".
+    """
+
+    configured = os.getenv("ALLOWED_ORIGINS", "")
+    origins = [origin.strip().rstrip("/") for origin in configured.split(",") if origin.strip()]
+    return origins or ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+
+# Requests per client IP per minute on /predict. Protects the free server from floods.
+RATE_LIMIT_PER_MINUTE = int(os.getenv("RATE_LIMIT_PER_MINUTE", "30"))
+_recent_requests: dict[str, deque] = defaultdict(deque)
+
+
+def client_ip(request: Request) -> str:
+    # Hosting platforms put the real visitor address first in X-Forwarded-For.
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def enforce_rate_limit(request: Request) -> None:
+    if RATE_LIMIT_PER_MINUTE <= 0:
+        return
+    now = time.monotonic()
+    window = _recent_requests[client_ip(request)]
+    while window and now - window[0] > 60:
+        window.popleft()
+    if len(window) >= RATE_LIMIT_PER_MINUTE:
+        raise HTTPException(status_code=429, detail="Too many predictions. Please wait a minute and try again.")
+    window.append(now)
+    if len(_recent_requests) > 10_000:  # forget idle visitors so memory stays small
+        for ip in [ip for ip, times in _recent_requests.items() if not times or now - times[-1] > 60]:
+            del _recent_requests[ip]
+
+
+app = FastAPI(title="Burnout Lens Prediction API", version="2.1.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=allowed_origins(),
+    allow_origin_regex=os.getenv("ALLOWED_ORIGIN_REGEX") or None,
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
+
+
+@app.get("/")
+def root():
+    return {
+        "service": "Student Burnout Prediction API",
+        "status": "running",
+        "endpoints": {"health": "/health", "predict": "POST /predict", "docs": "/docs"},
+    }
 
 
 @app.get("/health")
@@ -130,7 +182,9 @@ def health():
 
 
 @app.post("/predict")
-def make_prediction(signals: StudentSignals):
+def make_prediction(signals: StudentSignals, request: Request = None):
+    if request is not None:
+        enforce_rate_limit(request)
     normalized = realistic_inputs(signals)
     frame = pd.DataFrame([normalized], columns=FEATURE_ORDER)
 
